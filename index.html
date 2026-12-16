@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -32,7 +31,7 @@
     }
     .modal-box {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 32px; width: 100%; max-width: 460px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);
+      padding: 32px; width: 100%; max-width: 440px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);
     }
     .modal-box h1, .modal-box h2 { color: var(--primary); margin-bottom: 6px; text-align: center; }
     .modal-box p { color: var(--text-muted); font-size: 0.88rem; text-align: center; margin-bottom: 20px; }
@@ -231,17 +230,18 @@
     <div class="modal-box">
       <h1>MIRZARD</h1>
       <p>Sistema Integral de Nóminas, Préstamos, Vacaciones e Incidencias</p>
-      <div class="form-group" style="margin-bottom: 14px;">
-        <label>Usuario / Correo</label>
-        <input type="text" id="loginUser" placeholder="ej. dueno@mirzard.com">
-      </div>
-      <div class="form-group" style="margin-bottom: 20px;">
-        <label>Contraseña</label>
-        <input type="password" id="loginPass" placeholder="••••••••">
-      </div>
-      <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="iniciarSesion()">Ingresar al Sistema</button>
-      <button class="btn btn-outline btn-sm" style="width: 100%;" onclick="inicializarFirebaseBase()">Inicializar / Actualizar Base en Firebase</button>
-      <p id="loginMsg" style="margin-top: 12px; font-size: 0.8rem; color: var(--warning);"></p>
+      <form onsubmit="iniciarSesion(event)">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label>Usuario / Correo</label>
+          <input type="text" id="loginUser" required autocomplete="username" placeholder="Ingresa tu usuario">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label>Contraseña</label>
+          <input type="password" id="loginPass" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button type="submit" id="btnLoginSubmit" class="btn btn-primary" style="width: 100%;">Ingresar al Sistema</button>
+      </form>
+      <p id="loginMsg" style="margin-top: 14px; font-size: 0.82rem; color: var(--warning); min-height: 18px;"></p>
     </div>
   </div>
 
@@ -1140,7 +1140,7 @@
 
   <script>
     // =========================================================================
-    // CONEXIÓN DIRECTA A FIREBASE REALTIME DATABASE
+    // CONEXIÓN DIRECTA A FIREBASE REALTIME DATABASE CON VALIDACIÓN DE ERRORES
     // =========================================================================
     const FB_URL = "https://proyecto-nopal-default-rtdb.firebaseio.com";
 
@@ -1168,7 +1168,11 @@
 
     async function fbGet(path) {
       const res = await fetch(`${FB_URL}/${path}.json`);
-      return await res.json();
+      const data = await res.json();
+      if (!res.ok || (data && typeof data === "object" && data.error)) {
+        throw new Error(data?.error || `Error HTTP ${res.status} al leer ${path}`);
+      }
+      return data;
     }
 
     async function fbPut(path, data) {
@@ -1177,7 +1181,11 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      return await res.json();
+      const json = await res.json();
+      if (!res.ok || (json && typeof json === "object" && json.error)) {
+        throw new Error(json?.error || `Error HTTP ${res.status} al guardar en ${path}`);
+      }
+      return json;
     }
 
     async function fbPost(path, data) {
@@ -1186,80 +1194,75 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      return await res.json();
+      const json = await res.json();
+      if (!res.ok || (json && typeof json === "object" && json.error)) {
+        throw new Error(json?.error || `Error HTTP ${res.status} al registrar en ${path}`);
+      }
+      return json;
     }
 
     async function fbDelete(path) {
-      await fetch(`${FB_URL}/${path}.json`, { method: "DELETE" });
-    }
-
-    // =========================================================================
-    // INICIALIZACIÓN SEGURA DE PARÁMETROS BASE EN FIREBASE
-    // =========================================================================
-    async function inicializarFirebaseBase() {
-      const msg = document.getElementById("loginMsg");
-      msg.innerText = "Actualizando estructura y roles MIRZARD en Firebase...";
-      try {
-        const usuariosExistentes = (await fbGet("usuarios_sistema")) || {};
-        const usuariosBase = {
-          ...usuariosExistentes,
-          u_super: { nombre: "Soporte Backend", correo: "superadmin@mirzard.com", pass: "super123", rol: "SuperAdmin" },
-          u_admin: { nombre: "Ignacio (Dirección)", correo: "dueno@mirzard.com", pass: "admin123", rol: "Admin" },
-          u_rh: { nombre: "Recursos Humanos", correo: "rh@mirzard.com", pass: "rh123", rol: "RH" },
-          u_gerente: { nombre: "Gerente Operativo", correo: "gerente@mirzard.com", pass: "gerente123", rol: "GerenteOperativo" },
-          u_op: { nombre: "Auxiliar Operativo", correo: "operativo@mirzard.com", pass: "op123", rol: "Operativo" }
-        };
-        await fbPut("usuarios_sistema", usuariosBase);
-
-        const cfgActual = await fbGet("config_bonos");
-        if (!cfgActual) await fbPut("config_bonos", STATE.configBonos);
-
-        const tiposActual = await fbGet("tipos_empleado");
-        if (!tiposActual) await fbPut("tipos_empleado", STATE.tiposEmpleado);
-
-        msg.style.color = "var(--success)";
-        msg.innerText = "¡Base MIRZARD lista! Usa dueno@mirzard.com / admin123 para entrar.";
-      } catch (e) {
-        msg.innerText = "Error al conectar con Firebase: " + e.message;
+      const res = await fetch(`${FB_URL}/${path}.json`, { method: "DELETE" });
+      if (!res.ok) {
+        throw new Error(`Error HTTP ${res.status} al eliminar ${path}`);
       }
     }
 
     // =========================================================================
     // AUTENTICACIÓN Y CONTROL DE ROLES (RBAC)
     // =========================================================================
-    async function iniciarSesion() {
+    async function iniciarSesion(e) {
+      if (e) e.preventDefault();
       const userInp = document.getElementById("loginUser").value.trim().toLowerCase();
       const passInp = document.getElementById("loginPass").value.trim();
       const msg = document.getElementById("loginMsg");
+      const btn = document.getElementById("btnLoginSubmit");
 
       if (!userInp || !passInp) {
-        msg.innerText = "Ingresa usuario y contraseña.";
+        msg.style.color = "var(--warning)";
+        msg.innerText = "Ingresa tu usuario y contraseña.";
         return;
       }
 
+      btn.disabled = true;
+      msg.style.color = "var(--secondary)";
       msg.innerText = "Validando credenciales...";
-      const usuariosDB = await fbGet("usuarios_sistema");
 
-      if (!usuariosDB) {
-        msg.innerText = "Base de datos vacía. Haz clic en 'Inicializar / Actualizar Base en Firebase'.";
-        return;
+      try {
+        const usuariosDB = await fbGet("usuarios_sistema");
+
+        if (!usuariosDB || typeof usuariosDB !== "object") {
+          msg.style.color = "var(--danger)";
+          msg.innerText = "No se encontraron usuarios registrados en la base de datos.";
+          btn.disabled = false;
+          return;
+        }
+
+        const listaUsuarios = Object.values(usuariosDB).filter(u => u && typeof u === "object" && u.correo);
+        const encontrado = listaUsuarios.find(
+          u => String(u.correo).trim().toLowerCase() === userInp && String(u.pass).trim() === passInp
+        );
+
+        if (!encontrado) {
+          msg.style.color = "var(--danger)";
+          msg.innerText = "Usuario o contraseña incorrectos.";
+          btn.disabled = false;
+          return;
+        }
+
+        STATE.currentUser = encontrado;
+        document.getElementById("loginOverlay").style.display = "none";
+        document.getElementById("badgeRolActual").innerText = encontrado.rol;
+        msg.innerText = "";
+        btn.disabled = false;
+
+        aplicarPermisosPorRol(encontrado.rol);
+        await cargarTodoDesdeFirebase();
+      } catch (err) {
+        msg.style.color = "var(--danger)";
+        msg.innerText = "Error de conexión con Firebase: " + err.message;
+        btn.disabled = false;
       }
-
-      const encontrado = Object.values(usuariosDB).find(
-        u => u.correo.toLowerCase() === userInp && u.pass === passInp
-      );
-
-      if (!encontrado) {
-        msg.innerText = "Credenciales incorrectas.";
-        return;
-      }
-
-      STATE.currentUser = encontrado;
-      document.getElementById("loginOverlay").style.display = "none";
-      document.getElementById("badgeRolActual").innerText = encontrado.rol;
-
-      aplicarPermisosPorRol(encontrado.rol);
-      await cargarTodoDesdeFirebase();
     }
 
     function cerrarSesion() {
@@ -1307,35 +1310,40 @@
     // SINCRONIZACIÓN GENERAL
     // =========================================================================
     async function cargarTodoDesdeFirebase() {
-      document.getElementById("syncLabel").innerText = "Sincronizando...";
-      const [emps, tipos, cfgBonos, bonos, bonosMens, prest, incid, vacMovs, diasEmp, nominas, usrs] = await Promise.all([
-        fbGet("empleados"),
-        fbGet("tipos_empleado"),
-        fbGet("config_bonos"),
-        fbGet("historial_bonos"),
-        fbGet("bonos_mensuales"),
-        fbGet("prestamos"),
-        fbGet("incidencias"),
-        fbGet("vacaciones_movimientos"),
-        fbGet("dias_empresa"),
-        fbGet("nominas_historicas"),
-        fbGet("usuarios_sistema")
-      ]);
+      const syncLabel = document.getElementById("syncLabel");
+      syncLabel.innerText = "Sincronizando...";
+      try {
+        const [emps, tipos, cfgBonos, bonos, bonosMens, prest, incid, vacMovs, diasEmp, nominas, usrs] = await Promise.all([
+          fbGet("empleados"),
+          fbGet("tipos_empleado"),
+          fbGet("config_bonos"),
+          fbGet("historial_bonos"),
+          fbGet("bonos_mensuales"),
+          fbGet("prestamos"),
+          fbGet("incidencias"),
+          fbGet("vacaciones_movimientos"),
+          fbGet("dias_empresa"),
+          fbGet("nominas_historicas"),
+          fbGet("usuarios_sistema")
+        ]);
 
-      STATE.empleados = emps || {};
-      if (tipos && Array.isArray(tipos)) STATE.tiposEmpleado = tipos;
-      if (cfgBonos) STATE.configBonos = cfgBonos;
-      STATE.bonos = bonos || {};
-      STATE.bonosMensuales = bonosMens || {};
-      STATE.prestamos = prest || {};
-      STATE.incidencias = incid || {};
-      STATE.vacacionesMovs = vacMovs || {};
-      STATE.diasEmpresa = diasEmp || {};
-      STATE.nominas = nominas || {};
-      STATE.usuarios = usrs || {};
+        STATE.empleados = emps || {};
+        if (tipos && Array.isArray(tipos)) STATE.tiposEmpleado = tipos;
+        if (cfgBonos) STATE.configBonos = cfgBonos;
+        STATE.bonos = bonos || {};
+        STATE.bonosMensuales = bonosMens || {};
+        STATE.prestamos = prest || {};
+        STATE.incidencias = incid || {};
+        STATE.vacacionesMovs = vacMovs || {};
+        STATE.diasEmpresa = diasEmp || {};
+        STATE.nominas = nominas || {};
+        STATE.usuarios = usrs || {};
 
-      document.getElementById("syncLabel").innerText = "Sincronizado con Firebase";
-      renderAll();
+        syncLabel.innerText = "Sincronizado con Firebase";
+        renderAll();
+      } catch (err) {
+        syncLabel.innerText = "Error de sincronización: " + err.message;
+      }
     }
 
     function renderAll() {
@@ -1796,7 +1804,6 @@
       const limiteSem = Number(emp.limiteSemanal || 0);
       const limiteFijo = Number(emp.limiteFijo || 0);
 
-      // Todos los movimientos activos del empleado desglosados con fecha
       const movimientosActivos = Object.values(STATE.prestamos).filter(x => x.empKey === p.empKey && x.estatus === "Activo");
       const totalSemanalAcum = movimientosActivos
         .filter(x => x.tipo === "Préstamo Semanal")
@@ -1961,7 +1968,6 @@
     function calcularPagoHorasExtrasMirzard(emp, horas) {
       const h = Number(horas) || 0;
       if (!emp || h <= 0) return 0;
-      // 46 horas semanales para toda la plantilla
       const valorHoraNormal = Number(emp.sueldoSemanal) / 46;
       const horasDobles = Math.min(9, h);
       const horasTriples = Math.max(0, h - 9);
@@ -2085,7 +2091,6 @@
       const obs = document.getElementById("vacObservaciones").value.trim();
       const diario = Number(emp.sueldoSemanal) / 7;
 
-      // Prima vacacional NO se paga al tomar días normales; solo cuando se solicita explícitamente
       const pagoVacaciones = tipo === "Pago de Vacaciones" ? Number((diario * dias).toFixed(2)) : 0;
       const primaVacacional = (tipo === "Pago Prima Vacacional" || tipo === "Pago de Vacaciones")
         ? Number((diario * dias * 0.25).toFixed(2))
@@ -2248,11 +2253,9 @@
           .filter(v => v.empKey === empKey && Number(v.anio) === anio && Number(v.semana) === semana);
         const primaVac = vacs.reduce((acc, v) => acc + Number(v.pagoVacaciones || 0) + Number(v.primaVacacional || 0), 0);
 
-        // INFONAVIT Bimestral / Semanas del bimestre (Si es 5ta semana del mes = $0)
         const cuotaBimestral = Number(emp.infonavitBimestral || 0);
         const infonavit = esQuintaSemana ? 0 : Number((cuotaBimestral / semanasBimestre).toFixed(2));
 
-        // Préstamos separados: Semanal (100%) vs Fijo
         const prestamosActivos = Object.values(STATE.prestamos)
           .filter(p => p.empKey === empKey && p.estatus === "Activo" && Number(p.saldoPendiente) > 0);
 
@@ -2713,5 +2716,3 @@
   </script>
 </body>
 </html>
-
-```
