@@ -6,144 +6,186 @@
   <title>ARGUE | Sistema Integral de Nóminas, Préstamos e Incidencias</title>
   <style>
     :root {
-      --bg-main: #0f172a;
-      --bg-card: #1e293b;
-      --bg-input: #0b1120;
-      --border: #334155;
-      --primary: #f59e0b;
-      --primary-hover: #d97706;
-      --secondary: #3b82f6;
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #eab308;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      /* PALETA MODO CLARO ESTILO MACOS (POR DEFECTO) */
+      --bg-main: #f5f5f7;
+      --bg-card: #ffffff;
+      --bg-input: #f9fafb;
+      --bg-table-head: #f1f5f9;
+      --bg-hover: rgba(0, 113, 227, 0.04);
+      --border: #d2d2d7;
+      --primary: #0071e3;
+      --primary-hover: #005bb5;
+      --primary-soft: rgba(0, 113, 227, 0.12);
+      --secondary: #475569;
+      --success: #15803d;
+      --success-bg: rgba(21, 128, 61, 0.12);
+      --danger: #dc2626;
+      --danger-bg: rgba(220, 38, 38, 0.12);
+      --warning: #b45309;
+      --warning-bg: rgba(180, 83, 9, 0.12);
+      --text-main: #1d1d1f;
+      --text-muted: #6e6e73;
+      --text-on-primary: #ffffff;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
       --radius: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background-color: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; }
+    body.dark-mode {
+      /* PALETA MODO OSCURO ESTILO MACOS */
+      --bg-main: #121214;
+      --bg-card: #1c1c1e;
+      --bg-input: #2c2c2e;
+      --bg-table-head: #242426;
+      --bg-hover: rgba(10, 132, 255, 0.08);
+      --border: #38383a;
+      --primary: #0a84ff;
+      --primary-hover: #409cff;
+      --primary-soft: rgba(10, 132, 255, 0.16);
+      --secondary: #636366;
+      --success: #30d158;
+      --success-bg: rgba(48, 209, 88, 0.15);
+      --danger: #ff453a;
+      --danger-bg: rgba(255, 69, 58, 0.15);
+      --warning: #ff9f0a;
+      --warning-bg: rgba(255, 159, 10, 0.15);
+      --text-main: #f5f5f7;
+      --text-muted: #98989d;
+      --text-on-primary: #ffffff;
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; transition: background-color 0.2s, color 0.2s; }
 
     /* OVERLAYS Y MODALES */
     .overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.94); z-index: 9999;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px); z-index: 9999;
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-box {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 32px; width: 100%; max-width: 440px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 32px; width: 100%; max-width: 440px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);
     }
-    .modal-box h1, .modal-box h2 { color: var(--primary); margin-bottom: 6px; text-align: center; }
+    .modal-box h1, .modal-box h2 { color: var(--text-main); margin-bottom: 6px; text-align: center; letter-spacing: 1px; }
     .modal-box p { color: var(--text-muted); font-size: 0.88rem; text-align: center; margin-bottom: 20px; }
 
     /* SIDEBAR */
     .sidebar {
-      width: 265px; background: var(--bg-card); border-right: 1px solid var(--border);
+      width: 260px; background: var(--bg-card); border-right: 1px solid var(--border);
       display: flex; flex-direction: column; padding: 20px 14px; flex-shrink: 0;
     }
-    .brand { padding: 0 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .brand h2 { font-size: 1.25rem; color: var(--primary); letter-spacing: 1.5px; }
+    .brand { padding: 0 10px 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .brand h2 { font-size: 1.25rem; color: var(--text-main); font-weight: 700; letter-spacing: 1.5px; }
     .brand span { font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px; }
     .role-pill {
-      display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 600; background: rgba(245, 158, 11, 0.15); color: var(--primary);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 600; background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--primary-soft);
     }
 
-    .nav-menu { display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto; }
+    .nav-menu { display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
     .nav-btn {
       background: transparent; border: none; color: var(--text-muted); text-align: left;
-      padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
-      display: flex; align-items: center; gap: 10px; transition: all 0.2s;
+      padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; font-weight: 500;
+      display: flex; align-items: center; transition: all 0.15s;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
-    .nav-btn.active { background: var(--primary); color: #0f172a; font-weight: 700; }
+    .nav-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .nav-btn.active { background: var(--primary); color: var(--text-on-primary); font-weight: 600; }
 
     /* MAIN CONTENT */
     .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-x: hidden; }
     .topbar {
-      height: 64px; background: var(--bg-card); border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+      height: 60px; background: var(--bg-card); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 28px; gap: 12px;
     }
-    .topbar-title { font-size: 1.1rem; font-weight: 600; }
-    .sync-status { font-size: 0.8rem; color: var(--success); display: flex; align-items: center; gap: 6px; }
+    .topbar-title { font-size: 1.05rem; font-weight: 600; color: var(--text-main); }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .sync-status { font-size: 0.79rem; color: var(--success); display: flex; align-items: center; gap: 6px; font-weight: 500; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
 
-    .content { padding: 26px; max-width: 1480px; width: 100%; margin: 0 auto; }
-    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .content { padding: 24px 28px; max-width: 1480px; width: 100%; margin: 0 auto; }
+    .screen { display: none; animation: fadeIn 0.18s ease; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
     /* CARDS & GRIDS */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .kpi-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow-card);
     }
-    .kpi-card .label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-card .value { font-size: 1.65rem; font-weight: 700; margin-top: 8px; color: var(--text-main); }
+    .kpi-card .label { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .kpi-card .value { font-size: 1.6rem; font-weight: 700; margin-top: 6px; color: var(--text-main); }
 
     .card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 22px; margin-bottom: 22px;
+      padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow-card);
     }
     .card-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
       padding-bottom: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
     }
-    .card-header h3 { font-size: 1.05rem; color: var(--primary); }
+    .card-header h3 { font-size: 1rem; color: var(--text-main); font-weight: 600; }
 
     /* FORMS */
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-size: 0.79rem; color: var(--text-muted); font-weight: 500; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
     input, select, textarea {
       background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);
-      padding: 9px 12px; border-radius: 8px; font-size: 0.88rem; outline: none; transition: border 0.2s;
+      padding: 8px 11px; border-radius: 8px; font-size: 0.87rem; outline: none; transition: border 0.15s, box-shadow 0.15s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    input[readonly] { opacity: 0.75; cursor: not-allowed; background: #090e1a; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    input[readonly] { opacity: 0.75; cursor: not-allowed; }
 
-    /* BUTTONS */
+    /* BUTTONS ESTILO MACOS */
     .btn {
-      padding: 9px 15px; border-radius: 8px; border: none; font-size: 0.86rem; font-weight: 600;
-      cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; font-size: 0.84rem; font-weight: 500;
+      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-primary { background: var(--primary); color: var(--text-on-primary); }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: var(--secondary); color: #fff; }
-    .btn-secondary:hover { opacity: 0.9; }
-    .btn-success { background: var(--success); color: #0f172a; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-warning { background: var(--warning); color: #0f172a; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-secondary { background: var(--bg-input); border-color: var(--border); color: var(--text-main); }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-success { background: var(--primary); color: var(--text-on-primary); }
+    .btn-success:hover { background: var(--primary-hover); }
+    .btn-danger { background: var(--danger-bg); border-color: transparent; color: var(--danger); font-weight: 600; }
+    .btn-danger:hover { background: var(--danger); color: #ffffff; }
+    .btn-warning { background: var(--bg-input); border-color: var(--border); color: var(--text-main); }
+    .btn-warning:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-outline { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     /* SUBTABS */
     .subtabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
     .subtab-btn {
       background: var(--bg-input); border: 1px solid var(--border); color: var(--text-muted);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 0.83rem; font-weight: 500;
     }
-    .subtab-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .subtab-btn:hover { color: var(--text-main); }
+    .subtab-btn.active { background: var(--primary); color: var(--text-on-primary); border-color: var(--primary); font-weight: 600; }
 
     /* TABLES */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--text-muted); font-weight: 600; background: rgba(15, 23, 42, 0.5); white-space: nowrap; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
-    tfoot td { background: rgba(245, 158, 11, 0.12); font-weight: 700; color: var(--primary); border-top: 2px solid var(--primary); }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 600; background: var(--bg-table-head); white-space: nowrap; }
+    tr:hover td { background: var(--bg-hover); }
+    tfoot td { background: var(--primary-soft); font-weight: 700; color: var(--primary); border-top: 2px solid var(--primary); }
 
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; display: inline-block; }
-    .badge-alta { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-    .badge-baja { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
-    .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--primary); }
-    .badge-info { background: rgba(59, 130, 246, 0.15); color: var(--secondary); }
+    .badge { padding: 3px 9px; border-radius: 6px; font-size: 0.73rem; font-weight: 600; display: inline-block; }
+    .badge-alta { background: var(--success-bg); color: var(--success); }
+    .badge-baja { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+    .badge-info { background: var(--primary-soft); color: var(--primary); }
 
     .alert-box {
-      background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);
-      padding: 12px 16px; border-radius: 8px; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 16px;
+      background: var(--bg-table-head); border: 1px solid var(--border); border-left: 3px solid var(--primary);
+      padding: 11px 15px; border-radius: 8px; font-size: 0.83rem; color: var(--text-main); margin-bottom: 16px;
     }
 
     .editable-cell { width: 92px; padding: 5px 7px; font-size: 0.83rem; text-align: right; }
@@ -153,8 +195,8 @@
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px;
     }
     .cal-day-header {
-      text-align: center; font-size: 0.76rem; font-weight: 700; color: var(--primary);
-      padding: 6px; background: var(--bg-input); border-radius: 6px;
+      text-align: center; font-size: 0.76rem; font-weight: 600; color: var(--text-main);
+      padding: 7px; background: var(--bg-table-head); border: 1px solid var(--border); border-radius: 6px;
     }
     .cal-cell {
       min-height: 92px; background: var(--bg-input); border: 1px solid var(--border);
@@ -163,18 +205,18 @@
     .cal-cell.empty { opacity: 0.35; }
     .cal-num { font-weight: 700; color: var(--text-muted); font-size: 0.8rem; }
     .cal-ev-vac {
-      background: rgba(16, 185, 129, 0.2); border-left: 3px solid var(--success);
-      color: #a7f3d0; padding: 2px 5px; border-radius: 4px; font-size: 0.71rem;
+      background: var(--success-bg); border-left: 3px solid var(--success);
+      color: var(--success); padding: 2px 6px; border-radius: 4px; font-size: 0.71rem; font-weight: 600;
     }
     .cal-ev-falta {
-      background: rgba(239, 68, 68, 0.2); border-left: 3px solid var(--danger);
-      color: #fecaca; padding: 2px 5px; border-radius: 4px; font-size: 0.71rem;
+      background: var(--danger-bg); border-left: 3px solid var(--danger);
+      color: var(--danger); padding: 2px 6px; border-radius: 4px; font-size: 0.71rem; font-weight: 600;
     }
 
-    /* DOCUMENTOS IMPRIMIBLES (LIMPIOS SIN NOMBRE DE EMPRESA) */
+    /* DOCUMENTOS IMPRIMIBLES */
     .recibo-paper {
       background: #ffffff; color: #0f172a; padding: 26px 30px; border-radius: 8px;
-      max-width: 820px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      max-width: 820px; margin: 0 auto; border: 1px solid #cbd5e1;
     }
     .recibo-header {
       display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a;
@@ -188,10 +230,14 @@
       border: 1px solid #cbd5e1; background: #f8fafc !important; padding: 8px 12px; border-radius: 6px;
       font-size: 0.8rem; margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
-    .recibo-footer { margin-top: 32px; display: flex; justify-content: space-between; text-align: center; font-size: 0.8rem; }
+    .recibo-footer { margin-top: 34px; display: flex; justify-content: space-between; text-align: center; font-size: 0.8rem; }
     .firma-line { width: 230px; border-top: 1px solid #0f172a; padding-top: 6px; color: #0f172a; }
 
-    /* IMPRESIÓN LIMPIA EN 1 SOLA HOJA BLANCA SIN SEGUNDA PÁGINA NEGRA */
+    /* CONTENEDOR EXCLUSIVO DE IMPRESIÓN AISLADA */
+    #printIsolatedZone {
+      display: none;
+    }
+
     @page {
       size: letter portrait;
       margin: 10mm;
@@ -204,47 +250,41 @@
         padding: 0 !important;
         height: auto !important;
         min-height: 0 !important;
-        overflow: visible !important;
         display: block !important;
       }
-      .sidebar, .topbar, .subtabs, .card-header, .overlay, .alert-box, .no-print {
+      /* Ocultar TODA la aplicación web durante la impresión */
+      .sidebar, .main-wrapper, .overlay {
         display: none !important;
       }
-      .main-wrapper, .content, .screen, .card {
-        background: #ffffff !important;
-        border: none !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        height: auto !important;
-        overflow: visible !important;
-      }
-      .recibo-paper {
-        display: none !important;
-      }
-      .recibo-paper.printable-active {
+      /* Mostrar ÚNICAMENTE la zona aislada con el recibo seleccionado */
+      #printIsolatedZone {
         display: block !important;
-        position: static !important;
         width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 12px 16px !important;
-        box-shadow: none !important;
         background: #ffffff !important;
         color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #printIsolatedZone .recibo-paper {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 10px 14px !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
-      .recibo-paper.printable-active * {
-        visibility: visible !important;
+      #printIsolatedZone * {
         color: #000000 !important;
       }
     }
   </style>
 </head>
 <body>
+
+  <!-- ZONA AISLADA EXCLUSIVA PARA IMPRESIÓN LIMPIA DE 1 SOLO RECIBO -->
+  <div id="printIsolatedZone"></div>
 
   <!-- OVERLAY DE LOGIN -->
   <div id="loginOverlay" class="overlay">
@@ -269,7 +309,7 @@
   <!-- MODAL DE AUTORIZACIÓN DE ADMINISTRADOR PARA EXCEDENTE DE PRÉSTAMO -->
   <div id="modalAuthAdmin" class="overlay" style="display: none;">
     <div class="modal-box" style="border-color: var(--danger);">
-      <h2 style="color: var(--danger);">⚠️ Límite de Préstamo Excedido</h2>
+      <h2 style="color: var(--danger);">Límite de Préstamo Excedido</h2>
       <p id="authAdminDetalle" style="color: var(--text-main); margin-bottom: 16px;"></p>
       <div class="form-group" style="margin-bottom: 16px;">
         <label>Contraseña de Administrador (Admin / SuperAdmin) para Autorizar Excepción:</label>
@@ -277,7 +317,7 @@
       </div>
       <div style="display: flex; gap: 10px;">
         <button class="btn btn-danger" style="flex: 1;" onclick="cancelarAutorizacionPrestamo()">Cancelar Operación</button>
-        <button class="btn btn-success" style="flex: 1;" onclick="confirmarAutorizacionPrestamo()">Autorizar Excepción</button>
+        <button class="btn btn-primary" style="flex: 1;" onclick="confirmarAutorizacionPrestamo()">Autorizar Excepción</button>
       </div>
     </div>
   </div>
@@ -291,20 +331,21 @@
     </div>
 
     <nav class="nav-menu" id="navMenu">
-      <button class="nav-btn active" data-tab="dashboard" data-roles="SuperAdmin,Admin,RH">📊 Resumen General</button>
-      <button class="nav-btn" data-tab="empleados" data-roles="SuperAdmin,Admin,RH">👷 Alta y Plantilla</button>
-      <button class="nav-btn" data-tab="bonos" data-roles="SuperAdmin,Admin,RH,GerenteOperativo,Operativo">🚛 Bonos Viajes y Mensual</button>
-      <button class="nav-btn" data-tab="prestamos" data-roles="SuperAdmin,Admin,RH,GerenteOperativo,Operativo">💸 Préstamos Semanales y Fijos</button>
-      <button class="nav-btn" data-tab="incidencias" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">⏱️ Incidencias y Horas Extras</button>
-      <button class="nav-btn" data-tab="vacaciones" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">🌴 Vacaciones y Calendario</button>
-      <button class="nav-btn" data-tab="nomina" data-roles="SuperAdmin,Admin,RH">💰 Cálculo de Nómina</button>
-      <button class="nav-btn" data-tab="recibos" data-roles="SuperAdmin,Admin,RH">🧾 Recibos Semanal / Mensual</button>
-      <button class="nav-btn" data-tab="calculadora" data-roles="SuperAdmin,Admin,RH">🧮 Calculadora Salarial</button>
-      <button class="nav-btn" data-tab="configuracion" data-roles="SuperAdmin,Admin">⚙️ Configuración y Usuarios</button>
+      <button class="nav-btn active" data-tab="dashboard" data-roles="SuperAdmin,Admin,RH">Resumen General</button>
+      <button class="nav-btn" data-tab="empleados" data-roles="SuperAdmin,Admin,RH">Alta y Plantilla</button>
+      <button class="nav-btn" data-tab="bonos" data-roles="SuperAdmin,Admin,RH,GerenteOperativo,Operativo">Bonos Viajes y Mensual</button>
+      <button class="nav-btn" data-tab="prestamos" data-roles="SuperAdmin,Admin,RH,GerenteOperativo,Operativo">Préstamos Semanales y Fijos</button>
+      <button class="nav-btn" data-tab="incidencias" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">Incidencias y Horas Extras</button>
+      <button class="nav-btn" data-tab="vacaciones" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">Vacaciones y Calendario</button>
+      <button class="nav-btn" data-tab="nomina" data-roles="SuperAdmin,Admin,RH">Cálculo de Nómina</button>
+      <button class="nav-btn" data-tab="recibos" data-roles="SuperAdmin,Admin,RH">Recibos Semanal / Mensual</button>
+      <button class="nav-btn" data-tab="calculadora" data-roles="SuperAdmin,Admin,RH">Calculadora Salarial</button>
+      <button class="nav-btn" data-tab="configuracion" data-roles="SuperAdmin,Admin">Configuración y Usuarios</button>
     </nav>
 
     <div style="padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
-      <button class="btn btn-outline btn-sm" onclick="cargarTodoDesdeFirebase()">🔄 Sincronizar Firebase</button>
+      <button class="btn btn-outline btn-sm" id="btnThemeToggleSidebar" onclick="alternarTema()">Modo Oscuro</button>
+      <button class="btn btn-outline btn-sm" onclick="cargarTodoDesdeFirebase()">Sincronizar Firebase</button>
       <button class="btn btn-danger btn-sm" onclick="cerrarSesion()">Cerrar Sesión</button>
     </div>
   </aside>
@@ -313,9 +354,12 @@
   <div class="main-wrapper">
     <header class="topbar">
       <div class="topbar-title" id="topbarTitle">Resumen General</div>
-      <div class="sync-status">
-        <span class="dot"></span>
-        <span id="syncLabel">Conectado a Firebase Realtime DB</span>
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" id="btnThemeToggleTop" onclick="alternarTema()">Modo Oscuro</button>
+        <div class="sync-status">
+          <span class="dot"></span>
+          <span id="syncLabel">Conectado a Firebase Realtime DB</span>
+        </div>
       </div>
     </header>
 
@@ -345,7 +389,7 @@
         <!-- BANDEJA DE AUTORIZACIÓN DE CAMBIOS DE SUELDO (SOLO ADMIN / SUPERADMIN) -->
         <div class="card" id="cardAutorizacionSueldos" style="display: none; border-color: var(--primary);">
           <div class="card-header">
-            <h3>🔐 Solicitudes de Cambio de Sueldo Pendientes de Autorización (Dirección)</h3>
+            <h3>Solicitudes de Cambio de Sueldo Pendientes de Autorización (Dirección)</h3>
           </div>
           <div class="table-wrap">
             <table>
@@ -473,7 +517,7 @@
                 </select>
               </div>
               <div class="form-group">
-                <label style="color: var(--success);">Sueldo Base Semanal (MXN) *</label>
+                <label>Sueldo Base Semanal (MXN) *</label>
                 <input type="number" step="0.01" id="empSueldoSemanal" required oninput="recalcularSalarioDiarioAlta()">
               </div>
               <div class="form-group">
@@ -481,15 +525,15 @@
                 <input type="number" step="0.01" id="empSalarioDiario" readonly>
               </div>
               <div class="form-group">
-                <label style="color: var(--primary);">Límite Máx. Préstamo Semanal (MXN) *</label>
+                <label>Límite Máx. Préstamo Semanal (MXN) *</label>
                 <input type="number" step="0.01" id="empLimiteSemanal" value="1500" required>
               </div>
               <div class="form-group">
-                <label style="color: var(--primary);">Límite Máx. Préstamo Fijo (MXN) *</label>
+                <label>Límite Máx. Préstamo Fijo (MXN) *</label>
                 <input type="number" step="0.01" id="empLimiteFijo" value="5000" required>
               </div>
               <div class="form-group">
-                <label style="color: var(--success);">Bono Mensual Fijo No Gravado (MXN) *</label>
+                <label>Bono Mensual Fijo No Gravado (MXN) *</label>
                 <input type="number" step="0.01" id="empBonoMensual" value="0" required>
               </div>
               <div class="form-group">
@@ -497,13 +541,13 @@
                 <input type="number" step="0.5" id="empVacTomadas" value="0" min="0">
               </div>
               <div class="form-group">
-                <label style="color: var(--secondary);">INFONAVIT Cuota Bimestral (MXN)</label>
+                <label>INFONAVIT Cuota Bimestral (MXN)</label>
                 <input type="number" step="0.01" id="empInfonavitBimestral" value="0">
               </div>
             </div>
 
             <div style="margin-top: 18px; display: flex; gap: 10px;">
-              <button type="submit" class="btn btn-primary">💾 Guardar Empleado en Firebase</button>
+              <button type="submit" class="btn btn-primary">Guardar Empleado</button>
               <button type="button" class="btn btn-outline" onclick="limpiarFormEmpleado()">Limpiar Formulario</button>
             </div>
           </form>
@@ -539,8 +583,8 @@
       <!-- 3. BONOS SEMANALES Y BONO DE DESEMPEÑO MENSUAL -->
       <section id="tab-bonos" class="screen">
         <div class="subtabs">
-          <button class="subtab-btn active" onclick="cambiarSubtabBonos('semanal', this)">🚛 Viajes y Bonos Semanales</button>
-          <button class="subtab-btn" id="btnSubtabBonoMensual" onclick="cambiarSubtabBonos('mensual', this)">🏆 Bono Mensual Fijo (No Gravado)</button>
+          <button class="subtab-btn active" onclick="cambiarSubtabBonos('semanal', this)">Viajes y Bonos Semanales</button>
+          <button class="subtab-btn" id="btnSubtabBonoMensual" onclick="cambiarSubtabBonos('mensual', this)">Bono Mensual Fijo (No Gravado)</button>
         </div>
 
         <!-- SUBTAB BONO SEMANAL -->
@@ -577,7 +621,7 @@
                 </div>
               </div>
               <div style="margin-top: 16px;">
-                <button type="submit" class="btn btn-primary">✅ Guardar Viajes y Bono Semanal</button>
+                <button type="submit" class="btn btn-primary">Guardar Viajes y Bono Semanal</button>
               </div>
             </form>
           </div>
@@ -619,7 +663,7 @@
               <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <label style="font-size: 0.82rem;">Mes / Año:</label>
                 <input type="month" id="bonoMensualPeriodo" value="2026-12">
-                <button class="btn btn-success btn-sm" onclick="guardarCorteBonoMensual()">💾 Guardar Corte Mensual para Recibos</button>
+                <button class="btn btn-primary btn-sm" onclick="guardarCorteBonoMensual()">Guardar Corte Mensual para Recibos</button>
               </div>
             </div>
             <div class="alert-box">
@@ -647,9 +691,9 @@
       <!-- 4. PRÉSTAMOS SEMANALES Y FIJOS (CON FILTROS Y DESGLOSE) -->
       <section id="tab-prestamos" class="screen">
         <div class="subtabs">
-          <button class="subtab-btn active" onclick="cambiarSubtabPrestamos('registro', this)">💸 Solicitud y Control de Préstamos</button>
-          <button class="subtab-btn" id="btnSubtabReporteFijos" onclick="cambiarSubtabPrestamos('reporteFijos', this)">📑 Reporte Ejecutivo Préstamos Fijos</button>
-          <button class="subtab-btn" id="btnSubtabReciboPrestamo" onclick="cambiarSubtabPrestamos('reciboPrestamo', this)">🖨️ Recibo Desglosado de Préstamos</button>
+          <button class="subtab-btn active" onclick="cambiarSubtabPrestamos('registro', this)">Solicitud y Control de Préstamos</button>
+          <button class="subtab-btn" id="btnSubtabReporteFijos" onclick="cambiarSubtabPrestamos('reporteFijos', this)">Reporte Ejecutivo Préstamos Fijos</button>
+          <button class="subtab-btn" id="btnSubtabReciboPrestamo" onclick="cambiarSubtabPrestamos('reciboPrestamo', this)">Recibo Desglosado de Préstamos</button>
         </div>
 
         <!-- SUBTAB REGISTRO -->
@@ -700,7 +744,7 @@
                 </div>
               </div>
               <div style="margin-top: 16px;">
-                <button type="submit" class="btn btn-primary">💸 Registrar Préstamo</button>
+                <button type="submit" class="btn btn-primary">Registrar Préstamo</button>
               </div>
             </form>
           </div>
@@ -776,10 +820,10 @@
           <div class="card">
             <div class="card-header">
               <h3>Comprobante Oficial de Préstamos con Desglose de Fechas y Acumulado</h3>
-              <button class="btn btn-primary" onclick="imprimirDocumento('reciboPrestamoPaper')">🖨️ Imprimir en 1 Hoja</button>
+              <button class="btn btn-primary" onclick="imprimirDocumento('reciboPrestamoPaper')">Imprimir Comprobante</button>
             </div>
             <div id="reciboPrestamoPaper" class="recibo-paper">
-              <p style="text-align: center; color: #64748b;">Registra un préstamo o haz clic en "🖨️ Recibo" en cualquier fila para ver el desglose completo con fechas.</p>
+              <p style="text-align: center; color: #64748b;">Registra un préstamo o haz clic en "Ver Recibo" en cualquier fila para generar el comprobante.</p>
             </div>
           </div>
         </div>
@@ -790,7 +834,7 @@
         <div class="card">
           <div class="card-header">
             <h3>Registro de Incidencias, Faltas y Horas Extras (46 hrs/sem)</h3>
-            <button class="btn btn-warning btn-sm" onclick="abrirModalSinChecada()">⚠️ Registrar Ausencia de Checada</button>
+            <button class="btn btn-secondary btn-sm" onclick="abrirModalSinChecada()">Registrar Ausencia de Checada</button>
           </div>
 
           <div class="alert-box">
@@ -842,7 +886,7 @@
               </div>
             </div>
             <div style="margin-top: 16px;">
-              <button type="submit" class="btn btn-primary">📌 Registrar Incidencia / Tiempo Extra</button>
+              <button type="submit" class="btn btn-primary">Registrar Incidencia / Tiempo Extra</button>
             </div>
           </form>
         </div>
@@ -874,8 +918,8 @@
       <!-- 6. CONTROL DE VACACIONES Y CALENDARIO DE GERENTE -->
       <section id="tab-vacaciones" class="screen">
         <div class="subtabs">
-          <button class="subtab-btn active" onclick="cambiarSubtabVacaciones('gestion', this)">🌴 Solicitud y Balance Vacacional</button>
-          <button class="subtab-btn" onclick="cambiarSubtabVacaciones('calendario', this)">📅 Calendario de Faltas y Vacaciones Programadas</button>
+          <button class="subtab-btn active" onclick="cambiarSubtabVacaciones('gestion', this)">Solicitud y Balance Vacacional</button>
+          <button class="subtab-btn" onclick="cambiarSubtabVacaciones('calendario', this)">Calendario de Faltas y Vacaciones Programadas</button>
         </div>
 
         <!-- SUBTAB GESTIÓN VACACIONAL -->
@@ -924,7 +968,7 @@
                 </div>
               </div>
               <div style="margin-top: 16px;">
-                <button type="submit" class="btn btn-primary">🌴 Registrar Movimiento y Generar Recibo Vacacional</button>
+                <button type="submit" class="btn btn-primary">Registrar Movimiento y Generar Recibo Vacacional</button>
               </div>
             </form>
           </div>
@@ -955,7 +999,7 @@
           <div class="card">
             <div class="card-header">
               <h3>Vista Previa Recibo Oficial de Vacaciones</h3>
-              <button class="btn btn-primary" onclick="imprimirDocumento('reciboVacacionesPaper')">🖨️ Imprimir en 1 Hoja</button>
+              <button class="btn btn-primary" onclick="imprimirDocumento('reciboVacacionesPaper')">Imprimir Comprobante</button>
             </div>
             <div id="reciboVacacionesPaper" class="recibo-paper">
               <p style="text-align: center; color: #64748b;">Registra un trámite vacacional o haz clic en "Imprimir Estado" en la tabla superior.</p>
@@ -967,14 +1011,14 @@
         <div id="subtab-vac-calendario" style="display: none;">
           <div class="card">
             <div class="card-header">
-              <h3>📅 Calendario de Faltas, Incidencias y Vacaciones Programadas</h3>
+              <h3>Calendario de Faltas, Incidencias y Vacaciones Programadas</h3>
               <div style="display: flex; gap: 10px; align-items: center;">
                 <label style="font-size: 0.82rem;">Mes a Consultar:</label>
                 <input type="month" id="calMesSelector" value="2026-12" onchange="renderCalendarioGerente()">
               </div>
             </div>
             <div class="alert-box">
-              <strong>Vista Operativa de Gerencia:</strong> Muestra en <span style="color:#a7f3d0; font-weight:700;">Verde</span> las vacaciones programadas/solicitadas y en <span style="color:#fecaca; font-weight:700;">Rojo</span> las faltas, incapacidades y ausencias de checador registradas en el mes.
+              <strong>Vista Operativa de Gerencia:</strong> Muestra en <span style="color:var(--success); font-weight:700;">Verde</span> las vacaciones programadas/solicitadas y en <span style="color:var(--danger); font-weight:700;">Rojo</span> las faltas, incapacidades y ausencias de checador registradas en el mes.
             </div>
             <div id="calendarioGerenteContainer"></div>
           </div>
@@ -1000,8 +1044,8 @@
                 <option value="61" selected>Mar-Abr / May-Jun / Sep-Oct / Nov-Dic (61 días)</option>
                 <option value="62">Jul-Ago (62 días)</option>
               </select>
-              <button class="btn btn-secondary" onclick="generarPreNomina()">⚡ Calcular Pre-Nómina</button>
-              <button class="btn btn-success" onclick="cerrarYGuardarNomina()">🔒 Cerrar y Guardar Nómina</button>
+              <button class="btn btn-secondary" onclick="generarPreNomina()">Calcular Pre-Nómina</button>
+              <button class="btn btn-primary" onclick="cerrarYGuardarNomina()">Cerrar y Guardar Nómina</button>
             </div>
           </div>
 
@@ -1035,11 +1079,11 @@
         </div>
       </section>
 
-      <!-- 8. RECIBOS DE NÓMINA (SIN NOMBRE DE EMPRESA + SEMANA FISCAL + DÍAS VACACIONES) -->
+      <!-- 8. RECIBOS DE NÓMINA (ARGUE EN ENCABEZADO + FIRMAS LIMPIAS) -->
       <section id="tab-recibos" class="screen">
         <div class="subtabs">
-          <button class="subtab-btn active" onclick="cambiarSubtabRecibos('semanal', this)">🧾 Recibo de Nómina Semanal</button>
-          <button class="subtab-btn" onclick="cambiarSubtabRecibos('mensual', this)">🏆 Recibo Mensual (Bono No Gravado)</button>
+          <button class="subtab-btn active" onclick="cambiarSubtabRecibos('semanal', this)">Recibo de Nómina Semanal</button>
+          <button class="subtab-btn" onclick="cambiarSubtabRecibos('mensual', this)">Recibo Mensual (Bono No Gravado)</button>
         </div>
 
         <!-- RECIBO SEMANAL -->
@@ -1054,7 +1098,7 @@
                 <select id="reciboEmpSelect" onchange="renderReciboSemanalPreview()">
                   <option value="">-- Selecciona Empleado --</option>
                 </select>
-                <button class="btn btn-primary" onclick="imprimirDocumento('reciboSemanalPaper')">🖨️ Imprimir en 1 Hoja</button>
+                <button class="btn btn-primary" onclick="imprimirDocumento('reciboSemanalPaper')">Imprimir Comprobante</button>
               </div>
             </div>
             <div id="reciboSemanalPaper" class="recibo-paper">
@@ -1075,7 +1119,7 @@
                 <select id="reciboMensualEmpSelect" onchange="renderReciboMensualPreview()">
                   <option value="">-- Selecciona Empleado --</option>
                 </select>
-                <button class="btn btn-primary" onclick="imprimirDocumento('reciboMensualPaper')">🖨️ Imprimir en 1 Hoja</button>
+                <button class="btn btn-primary" onclick="imprimirDocumento('reciboMensualPaper')">Imprimir Comprobante</button>
               </div>
             </div>
             <div id="reciboMensualPaper" class="recibo-paper">
@@ -1134,7 +1178,7 @@
         <div class="card">
           <div class="card-header">
             <h3>Parámetros de Cálculo de Bonos Semanales (Editables sin código)</h3>
-            <button class="btn btn-primary btn-sm" onclick="guardarConfigBonos()">💾 Guardar Reglas de Bonos</button>
+            <button class="btn btn-primary btn-sm" onclick="guardarConfigBonos()">Guardar Reglas de Bonos</button>
           </div>
           <div class="table-wrap">
             <table>
@@ -1172,7 +1216,7 @@
               <input type="text" id="diaEmpDesc" placeholder="Ej. 12 de Diciembre (Día no oficial)">
             </div>
             <div class="form-group" style="justify-content: flex-end;">
-              <button class="btn btn-secondary" onclick="agregarDiaEmpresa()">+ Agregar Día Global</button>
+              <button class="btn btn-primary" onclick="agregarDiaEmpresa()">+ Agregar Día Global</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -1243,6 +1287,32 @@
   </div>
 
   <script>
+    // =========================================================================
+    // CONTROL DE TEMA (MODO CLARO / MODO OSCURO ESTILO MACOS)
+    // =========================================================================
+    function aplicarTemaGuardado() {
+      const tema = localStorage.getItem("argue_theme") || "light";
+      const isDark = tema === "dark";
+      document.body.classList.toggle("dark-mode", isDark);
+      const label = isDark ? "Modo Claro" : "Modo Oscuro";
+      const b1 = document.getElementById("btnThemeToggleSidebar");
+      const b2 = document.getElementById("btnThemeToggleTop");
+      if (b1) b1.innerText = label;
+      if (b2) b2.innerText = label;
+    }
+
+    function alternarTema() {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("argue_theme", isDark ? "dark" : "light");
+      const label = isDark ? "Modo Claro" : "Modo Oscuro";
+      const b1 = document.getElementById("btnThemeToggleSidebar");
+      const b2 = document.getElementById("btnThemeToggleTop");
+      if (b1) b1.innerText = label;
+      if (b2) b2.innerText = label;
+    }
+
+    aplicarTemaGuardado();
+
     // =========================================================================
     // CONEXIÓN DIRECTA A FIREBASE REALTIME DATABASE
     // =========================================================================
@@ -1317,7 +1387,6 @@
     // =========================================================================
     function obtenerSemanaFiscalSabadoAViernes(fechaStr) {
       const d = fechaStr ? new Date(fechaStr + "T12:00:00") : new Date();
-      // Ajustar al viernes de cierre de esa semana (Sábado=6 -> +6 días, Domingo=0 -> +5, ..., Viernes=5 -> +0)
       const diaSem = d.getDay();
       const diasHastaViernes = diaSem === 6 ? 6 : (5 - diaSem);
       const viernesPago = new Date(d);
@@ -1380,7 +1449,7 @@
       }
 
       btn.disabled = true;
-      msg.style.color = "var(--secondary)";
+      msg.style.color = "var(--primary)";
       msg.innerText = "Validando credenciales...";
 
       try {
@@ -1462,7 +1531,6 @@
         }
       });
 
-      // Restricción específica para Auxiliar (Operativo): SOLO préstamos semanales y viajes semanales
       const esAuxiliar = rol === "Operativo";
       document.getElementById("btnSubtabBonoMensual").style.display = esAuxiliar ? "none" : "inline-block";
       document.getElementById("btnSubtabReporteFijos").style.display = esAuxiliar ? "none" : "inline-block";
@@ -1481,7 +1549,6 @@
         document.getElementById("tituloFormPrestamos").innerText = "Registro de Préstamo Semanal (Múltiples por día/semana) y Préstamo Fijo";
       }
 
-      // Bandeja de aprobación de sueldos solo visible para Admin / SuperAdmin
       const esDireccion = rol === "Admin" || rol === "SuperAdmin";
       document.getElementById("cardAutorizacionSueldos").style.display = esDireccion ? "block" : "none";
 
@@ -1530,7 +1597,6 @@
 
         STATE.empleados = emps || {};
         if (tipos && Array.isArray(tipos)) {
-          // Asegurar que existan Chofer Torton y Chofer Camioneta
           const baseChoferes = ["Chofer Torton", "Chofer Camioneta"];
           STATE.tiposEmpleado = Array.from(new Set([...baseChoferes, ...tipos]));
         }
@@ -1651,7 +1717,6 @@
       let sueldoAplicar = semanalNuevo;
       let avisoSueldoPendiente = false;
 
-      // Si es RH y está cambiando el sueldo de un empleado existente, se manda a aprobación del Dueño
       if (empExistente && STATE.currentUser?.rol === "RH" && Number(empExistente.sueldoSemanal) !== semanalNuevo) {
         sueldoAplicar = Number(empExistente.sueldoSemanal);
         avisoSueldoPendiente = true;
@@ -1723,8 +1788,8 @@
           <td>$${Number(c.sueldoAnterior).toFixed(2)}</td>
           <td style="color:var(--primary); font-weight:700;">$${Number(c.sueldoPropuesto).toFixed(2)}</td>
           <td>
-            <button class="btn btn-success btn-sm" onclick="resolverCambioSueldo('${k}', true)">✅ Aprobar</button>
-            <button class="btn btn-danger btn-sm" onclick="resolverCambioSueldo('${k}', false)">❌ Rechazar</button>
+            <button class="btn btn-primary btn-sm" onclick="resolverCambioSueldo('${k}', true)">Aprobar</button>
+            <button class="btn btn-danger btn-sm" onclick="resolverCambioSueldo('${k}', false)">Rechazar</button>
           </td>
         </tr>
       `).join("");
@@ -1918,7 +1983,7 @@
             <td><span class="badge badge-info">${b.categoria}</span></td>
             <td>${b.viajes}</td>
             <td style="color:var(--success); font-weight:700;">$${Number(b.montoCalculado).toFixed(2)}</td>
-            <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('historial_bonos','${key}')">X</button></td>
+            <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('historial_bonos','${key}')">Eliminar</button></td>
           </tr>
         `;
       }).join("");
@@ -2138,7 +2203,6 @@
       }
     }
 
-    // RECIBO SIN NOMBRE DE EMPRESA NI LEYENDA
     function generarVistaReciboPrestamo(p) {
       const emp = STATE.empleados[p.empKey] || {};
       const limiteSem = Number(emp.limiteSemanal || 0);
@@ -2166,7 +2230,8 @@
       document.getElementById("reciboPrestamoPaper").innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.15rem;">COMPROBANTE DE PRÉSTAMOS Y SALDO DEUDOR</h2>
+            <h2 style="margin:0; font-size:1.3rem; letter-spacing:1px;">ARGUE</h2>
+            <p style="font-size:0.8rem; color:#475569; margin-top:2px;">COMPROBANTE DE PRÉSTAMOS Y SALDO DEUDOR</p>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
             <strong>Fecha Emisión:</strong> ${p.fecha}<br>
@@ -2259,8 +2324,8 @@
             <td><strong style="color:var(--primary);">$${Number(p.saldoPendiente).toFixed(2)}</strong></td>
             <td><span class="badge ${badgeCls}">${p.estatus}</span></td>
             <td>
-              ${!esAuxiliar ? `<button class="btn btn-outline btn-sm" onclick="verReciboPrestamoPorKey('${key}')">🖨️ Recibo</button>` : ""}
-              <button class="btn btn-danger btn-sm" onclick="eliminarRegistro('prestamos','${key}')">X</button>
+              ${!esAuxiliar ? `<button class="btn btn-outline btn-sm" onclick="verReciboPrestamoPorKey('${key}')">Ver Recibo</button>` : ""}
+              <button class="btn btn-danger btn-sm" onclick="eliminarRegistro('prestamos','${key}')">Eliminar</button>
             </td>
           </tr>
         `;
@@ -2410,7 +2475,7 @@
             <td>${inc.dias}</td>
             <td>${impacto}</td>
             <td>${inc.motivo}</td>
-            <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('incidencias','${key}')">X</button></td>
+            <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('incidencias','${key}')">Eliminar</button></td>
           </tr>
         `;
       }).join("");
@@ -2478,7 +2543,7 @@
       alert("Movimiento vacacional registrado y recibo generado.");
     }
 
-    // RECIBO VACACIONAL LIMPIO SIN NOMBRE DE EMPRESA
+    // COMPROBANTE VACACIONAL CON ARGUE EN ENCABEZADO Y FIRMAS LIMPIAS
     function generarReciboVacaciones(empKey, movOpcional = null) {
       const emp = STATE.empleados[empKey];
       if (!emp) return;
@@ -2499,8 +2564,8 @@
       document.getElementById("reciboVacacionesPaper").innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.15rem;">COMPROBANTE DE CONTROL VACACIONAL</h2>
-            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">${m.tipo.toUpperCase()}</p>
+            <h2 style="margin:0; font-size:1.3rem; letter-spacing:1px;">ARGUE</h2>
+            <p style="font-size:0.8rem; color:#475569; margin-top:2px;">COMPROBANTE DE CONTROL VACACIONAL • ${m.tipo.toUpperCase()}</p>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
             <strong>Ejercicio:</strong> ${m.anio}<br>
@@ -2582,7 +2647,7 @@
             <td style="color:var(--warning);">-${bal.diasNoOficiales} días</td>
             <td>${bal.diasTomados} días</td>
             <td style="color:var(--success); font-weight:700;">${bal.disponible} días</td>
-            <td><button class="btn btn-outline btn-sm" onclick="generarReciboVacaciones('${k}')">🖨️ Imprimir Estado</button></td>
+            <td><button class="btn btn-outline btn-sm" onclick="generarReciboVacaciones('${k}')">Vista Previa</button></td>
           </tr>
         `;
       }).join("");
@@ -2598,13 +2663,11 @@
       const primerDia = new Date(anio, mes, 1);
       const ultimoDia = new Date(anio, mes + 1, 0);
       const diasEnMes = ultimoDia.getDate();
-      // Empezar columna en Sábado (6) para alinear con semana Sábado-Viernes
       const offsetSabado = (primerDia.getDay() + 1) % 7;
 
       const eventosPorDia = {};
       for (let d = 1; d <= diasEnMes; d++) eventosPorDia[d] = [];
 
-      // Mapear vacaciones programadas
       Object.values(STATE.vacacionesMovs).forEach(v => {
         if (!v.fechaInicio || v.tipo === "Revision Anual") return;
         const inicio = new Date(v.fechaInicio + "T12:00:00");
@@ -2615,20 +2678,19 @@
           if (cur.getFullYear() === anio && cur.getMonth() === mes) {
             eventosPorDia[cur.getDate()].push({
               tipo: "vac",
-              texto: `🌴 #${v.numeroEmpleado} ${v.nombreEmpleado.split(" ")[0]} (${v.dias}d)`
+              texto: `Vacaciones: #${v.numeroEmpleado} ${v.nombreEmpleado.split(" ")[0]} (${v.dias}d)`
             });
           }
         }
       });
 
-      // Mapear faltas / incapacidades / ausencias checador
       Object.values(STATE.incidencias).forEach(inc => {
         if (!inc.fecha || inc.tipo === "Horas Extras" || inc.tipo === "Retardo") return;
         const f = new Date(inc.fecha + "T12:00:00");
         if (f.getFullYear() === anio && f.getMonth() === mes) {
           eventosPorDia[f.getDate()].push({
             tipo: "falta",
-            texto: `⚠️ #${inc.numeroEmpleado} ${inc.nombreEmpleado.split(" ")[0]} (${inc.tipo})`
+            texto: `${inc.tipo}: #${inc.numeroEmpleado} ${inc.nombreEmpleado.split(" ")[0]}`
           });
         }
       });
@@ -2686,11 +2748,9 @@
 
         const balVac = calcularBalanceVacacionesEmpleado(empKey, emp);
 
-        // Fórmula oficial SUA INFONAVIT: (Cuota Bimestral / Días del Bimestre) * 7 días (Sábado a Viernes)
         const cuotaBimestral = Number(emp.infonavitBimestral || 0);
         const infonavit = cuotaBimestral > 0 ? Number(((cuotaBimestral / diasBimestre) * 7).toFixed(2)) : 0;
 
-        // Préstamos: Semanal (100% automático) vs Fijo (Manual, arranca en $0.00 mostrando saldo deudor)
         const prestamosActivos = Object.values(STATE.prestamos)
           .filter(p => p.empKey === empKey && p.estatus === "Activo" && Number(p.saldoPendiente) > 0);
 
@@ -2702,7 +2762,7 @@
           .filter(p => p.tipo === "Préstamo Fijo")
           .reduce((acc, p) => acc + Number(p.saldoPendiente), 0);
 
-        const descPrestamoFijo = 0; // Captura manual por dirección/RH
+        const descPrestamoFijo = 0;
 
         const baseSem = Number(emp.sueldoSemanal || 0);
         const diario = Number((baseSem / 7).toFixed(2));
@@ -2786,9 +2846,7 @@
       const totalDeducciones = STATE.preNominaActual.reduce((a, r) => a + r.descIncid + r.infonavit + r.descPrestamoSemanal + r.descPrestamoFijo, 0);
       const totalNeto = STATE.preNominaActual.reduce((a, r) => a + r.neto, 0);
 
-      // Descontar 100% de préstamos semanales y descontar el abono manual aplicado en préstamos fijos
       for (const row of STATE.preNominaActual) {
-        // 1. Préstamos Semanales Activos -> Liquidar
         for (const [pk, p] of Object.entries(STATE.prestamos)) {
           if (p.empKey === row.empKey && p.tipo === "Préstamo Semanal" && p.estatus === "Activo" && Number(p.saldoPendiente) > 0) {
             p.saldoPendiente = 0;
@@ -2797,7 +2855,6 @@
           }
         }
 
-        // 2. Préstamos Fijos Activos -> Aplicar abono manual distribuido en orden de antigüedad
         let abonoManualRestante = Number(row.descPrestamoFijo || 0);
         if (abonoManualRestante > 0) {
           const fijosEmp = Object.entries(STATE.prestamos)
@@ -2812,7 +2869,6 @@
           }
         }
 
-        // Actualizar saldo deudor remanente en el registro histórico de la nómina para el recibo
         const saldoPostCierre = Object.values(STATE.prestamos)
           .filter(p => p.empKey === row.empKey && p.tipo === "Préstamo Fijo" && p.estatus === "Activo")
           .reduce((a, p) => a + Number(p.saldoPendiente), 0);
@@ -2855,7 +2911,7 @@
     }
 
     // =========================================================================
-    // MÓDULO 7: RECIBOS SEMANAL Y MENSUAL (SIN NOMBRE EMPRESA + SEMANA FISCAL + VACACIONES)
+    // MÓDULO 7: RECIBOS SEMANAL Y MENSUAL (ARGUE EN ENCABEZADO + FIRMAS LIMPIAS)
     // =========================================================================
     function cambiarSubtabRecibos(sub, btn) {
       document.getElementById("subtab-rec-semanal").style.display = sub === "semanal" ? "block" : "none";
@@ -2890,15 +2946,14 @@
       const totPerc = d.baseSem + d.bonoSem + (d.horasExtras || 0) + d.primaVac;
       const totDed = d.descIncid + d.infonavit + descSem + descFijo;
 
-      // Recalcular balance vacacional actual si no venía guardado en nóminas viejas
       const empActual = STATE.empleados[d.empKey];
       const balVac = empActual ? calcularBalanceVacacionesEmpleado(d.empKey, empActual) : { diasTomados: d.diasVacTomadosAnio || 0, disponible: d.diasVacDisponibles || 0 };
 
       container.innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.15rem;">COMPROBANTE DE PAGO DE NÓMINA SEMANAL</h2>
-            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">Periodo: ${nom.rangoPeriodo || "Sábado a Viernes"}</p>
+            <h2 style="margin:0; font-size:1.3rem; letter-spacing:1px;">ARGUE</h2>
+            <p style="font-size:0.8rem; color:#475569; margin-top:2px;">COMPROBANTE DE PAGO DE NÓMINA SEMANAL • Periodo: ${nom.rangoPeriodo || "Sábado a Viernes"}</p>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
             <strong>Semana Fiscal:</strong> ${nom.semana} / ${nom.anio}<br>
@@ -3009,7 +3064,8 @@
       document.getElementById("reciboMensualPaper").innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.15rem;">RECIBO MENSUAL DE BONO DE DESEMPEÑO (NO GRAVADO)</h2>
+            <h2 style="margin:0; font-size:1.3rem; letter-spacing:1px;">ARGUE</h2>
+            <p style="font-size:0.8rem; color:#475569; margin-top:2px;">RECIBO MENSUAL DE BONO DE DESEMPEÑO (NO GRAVADO)</p>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
             <strong>Periodo Mensual:</strong> ${corte.periodo}<br>
@@ -3056,13 +3112,18 @@
       `;
     }
 
+    // IMPRESIÓN AISLADA EN CONTENEDOR DEDICADO (1 SOLA HOJA SIN FUGA DE DATOS DE OTROS EMPLEADOS)
     function imprimirDocumento(elementId) {
-      document.querySelectorAll(".recibo-paper").forEach(el => el.classList.remove("printable-active"));
       const target = document.getElementById(elementId);
-      if (target) {
-        target.classList.add("printable-active");
-        window.print();
-      }
+      const printZone = document.getElementById("printIsolatedZone");
+      if (!target || !printZone) return;
+
+      printZone.innerHTML = "";
+      const clon = target.cloneNode(true);
+      clon.removeAttribute("id");
+      printZone.appendChild(clon);
+
+      window.print();
     }
 
     // =========================================================================
@@ -3164,7 +3225,7 @@
         <tr>
           <td>${u.nombre}</td>
           <td>${u.correo}</td>
-          <td><span class="badge badge-warn">${u.rol === "Operativo" ? "Auxiliar" : (u.rol === "GerenteOperativo" ? "Gerente" : u.rol)}</span></td>
+          <td><span class="badge badge-info">${u.rol === "Operativo" ? "Auxiliar" : (u.rol === "GerenteOperativo" ? "Gerente" : u.rol)}</span></td>
           <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('usuarios_sistema','${k}')">Eliminar</button></td>
         </tr>
       `).join("");
