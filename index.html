@@ -238,9 +238,10 @@
       display: none;
     }
 
+    /* MARGIN: 0 SUPRIME ENCABEZADOS Y PIES DE PÁGINA NATIVOS DEL NAVEGADOR (URL Y TÍTULO) */
     @page {
       size: letter portrait;
-      margin: 10mm;
+      margin: 0;
     }
     @media print {
       html, body {
@@ -256,7 +257,7 @@
       .sidebar, .main-wrapper, .overlay {
         display: none !important;
       }
-      /* Mostrar ÚNICAMENTE la zona aislada con el recibo seleccionado */
+      /* Mostrar ÚNICAMENTE la zona aislada con margen físico interno */
       #printIsolatedZone {
         display: block !important;
         width: 100% !important;
@@ -271,9 +272,17 @@
         max-width: 100% !important;
         width: 100% !important;
         margin: 0 !important;
-        padding: 10px 14px !important;
+        padding: 12mm 14mm !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+      }
+      #printIsolatedZone .recibo-lote-page {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      #printIsolatedZone .recibo-lote-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
       }
       #printIsolatedZone * {
         color: #000000 !important;
@@ -283,7 +292,7 @@
 </head>
 <body>
 
-  <!-- ZONA AISLADA EXCLUSIVA PARA IMPRESIÓN LIMPIA DE 1 SOLO RECIBO -->
+  <!-- ZONA AISLADA EXCLUSIVA PARA IMPRESIÓN LIMPIA DE 1 RECIBO O LOTE COMPLETO -->
   <div id="printIsolatedZone"></div>
 
   <!-- OVERLAY DE LOGIN -->
@@ -1002,7 +1011,7 @@
               <button class="btn btn-primary" onclick="imprimirDocumento('reciboVacacionesPaper')">Imprimir Comprobante</button>
             </div>
             <div id="reciboVacacionesPaper" class="recibo-paper">
-              <p style="text-align: center; color: #64748b;">Registra un trámite vacacional o haz clic en "Imprimir Estado" en la tabla superior.</p>
+              <p style="text-align: center; color: #64748b;">Registra un trámite vacacional o haz clic en "Vista Previa" en la tabla superior.</p>
             </div>
           </div>
         </div>
@@ -1012,9 +1021,33 @@
           <div class="card">
             <div class="card-header">
               <h3>Calendario de Faltas, Incidencias y Vacaciones Programadas</h3>
-              <div style="display: flex; gap: 10px; align-items: center;">
-                <label style="font-size: 0.82rem;">Mes a Consultar:</label>
-                <input type="month" id="calMesSelector" value="2026-12" onchange="renderCalendarioGerente()">
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <label style="font-size: 0.82rem; font-weight: 500;">Mes a Consultar:</label>
+                <button type="button" class="btn btn-outline btn-sm" onclick="cambiarMesCalendario(-1)">&lt; Anterior</button>
+                <select id="calMesSelect" onchange="renderCalendarioGerente()">
+                  <option value="01">Enero</option>
+                  <option value="02">Febrero</option>
+                  <option value="03">Marzo</option>
+                  <option value="04">Abril</option>
+                  <option value="05">Mayo</option>
+                  <option value="06">Junio</option>
+                  <option value="07">Julio</option>
+                  <option value="08">Agosto</option>
+                  <option value="09">Septiembre</option>
+                  <option value="10">Octubre</option>
+                  <option value="11">Noviembre</option>
+                  <option value="12" selected>Diciembre</option>
+                </select>
+                <select id="calAnioSelect" onchange="renderCalendarioGerente()">
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026" selected>2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                  <option value="2029">2029</option>
+                  <option value="2030">2030</option>
+                </select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="cambiarMesCalendario(1)">Siguiente &gt;</button>
               </div>
             </div>
             <div class="alert-box">
@@ -1079,7 +1112,7 @@
         </div>
       </section>
 
-      <!-- 8. RECIBOS DE NÓMINA (ARGUE EN ENCABEZADO + FIRMAS LIMPIAS) -->
+      <!-- 8. RECIBOS DE NÓMINA (INDIVIDUAL Y LOTE COMPLETO SEMANAL / MENSUAL) -->
       <section id="tab-recibos" class="screen">
         <div class="subtabs">
           <button class="subtab-btn active" onclick="cambiarSubtabRecibos('semanal', this)">Recibo de Nómina Semanal</button>
@@ -1099,10 +1132,11 @@
                   <option value="">-- Selecciona Empleado --</option>
                 </select>
                 <button class="btn btn-primary" onclick="imprimirDocumento('reciboSemanalPaper')">Imprimir Comprobante</button>
+                <button class="btn btn-secondary" onclick="imprimirLoteNominaSemanal()">Imprimir Lote Completo (Todos)</button>
               </div>
             </div>
             <div id="reciboSemanalPaper" class="recibo-paper">
-              <p style="text-align: center; color: #64748b;">Selecciona una nómina cerrada y un empleado para generar el recibo semanal.</p>
+              <p style="text-align: center; color: #64748b;">Selecciona una nómina cerrada y un empleado para generar el recibo semanal, o presiona "Imprimir Lote Completo (Todos)".</p>
             </div>
           </div>
         </div>
@@ -1490,7 +1524,8 @@
     }
 
     function inicializarFechasPorDefecto() {
-      const hoyISO = new Date().toISOString().split("T")[0];
+      const hoy = new Date();
+      const hoyISO = hoy.toISOString().split("T")[0];
       const info = obtenerSemanaFiscalSabadoAViernes(hoyISO);
       ["prestamoFecha", "incFecha", "vacFechaInicio"].forEach(id => {
         const el = document.getElementById(id);
@@ -1508,6 +1543,13 @@
       document.getElementById("incSemana").value = info.semanaFiscal;
       document.getElementById("vacAnio").value = info.anioFiscal;
       document.getElementById("vacSemana").value = info.semanaFiscal;
+
+      const mesActual = String(hoy.getMonth() + 1).padStart(2, "0");
+      const anioActual = String(hoy.getFullYear());
+      const calMes = document.getElementById("calMesSelect");
+      const calAnio = document.getElementById("calAnioSelect");
+      if (calMes) calMes.value = mesActual;
+      if (calAnio) calAnio.value = anioActual;
     }
 
     function cerrarSesion() {
@@ -1606,7 +1648,7 @@
             CHOFER_CAMIONETA: cfgBonos.CHOFER_CAMIONETA || cfgBonos.CHOFERES || { minimo: 5, modo: "EXCEDENTE", tarifa: 120, deduccion: 0, multiplicador: 1 },
             GERENTE: cfgBonos.GERENTE || { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 2 },
             ADMINISTRATIVO: cfgBonos.ADMINISTRATIVO || { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 1 },
-            RH: cfgBonos.RH || { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 1.5 }
+            RH: { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 1.5 }
           };
         }
         STATE.bonos = bonos || {};
@@ -2543,7 +2585,6 @@
       alert("Movimiento vacacional registrado y recibo generado.");
     }
 
-    // COMPROBANTE VACACIONAL CON ARGUE EN ENCABEZADO Y FIRMAS LIMPIAS
     function generarReciboVacaciones(empKey, movOpcional = null) {
       const emp = STATE.empleados[empKey];
       if (!emp) return;
@@ -2653,12 +2694,38 @@
       }).join("");
     }
 
+    function cambiarMesCalendario(delta) {
+      const selMes = document.getElementById("calMesSelect");
+      const selAnio = document.getElementById("calAnioSelect");
+      let mes = Number(selMes.value) + delta;
+      let anio = Number(selAnio.value);
+
+      if (mes < 1) {
+        mes = 12;
+        anio -= 1;
+      } else if (mes > 12) {
+        mes = 1;
+        anio += 1;
+      }
+
+      if (!Array.from(selAnio.options).some(opt => Number(opt.value) === anio)) {
+        const opt = document.createElement("option");
+        opt.value = String(anio);
+        opt.text = String(anio);
+        selAnio.appendChild(opt);
+      }
+
+      selMes.value = String(mes).padStart(2, "0");
+      selAnio.value = String(anio);
+      renderCalendarioGerente();
+    }
+
     function renderCalendarioGerente() {
       const container = document.getElementById("calendarioGerenteContainer");
-      const mesVal = document.getElementById("calMesSelector").value || "2026-12";
-      const [anioStr, mesStr] = mesVal.split("-");
-      const anio = Number(anioStr);
-      const mes = Number(mesStr) - 1;
+      const selMes = document.getElementById("calMesSelect");
+      const selAnio = document.getElementById("calAnioSelect");
+      const anio = Number(selAnio ? selAnio.value : 2026);
+      const mes = Number(selMes ? selMes.value : 12) - 1;
 
       const primerDia = new Date(anio, mes, 1);
       const ultimoDia = new Date(anio, mes + 1, 0);
@@ -2911,7 +2978,7 @@
     }
 
     // =========================================================================
-    // MÓDULO 7: RECIBOS SEMANAL Y MENSUAL (ARGUE EN ENCABEZADO + FIRMAS LIMPIAS)
+    // MÓDULO 7: RECIBOS SEMANAL (INDIVIDUAL Y LOTE COMPLETO) Y MENSUAL
     // =========================================================================
     function cambiarSubtabRecibos(sub, btn) {
       document.getElementById("subtab-rec-semanal").style.display = sub === "semanal" ? "block" : "none";
@@ -2932,14 +2999,7 @@
         detalle.map((d, idx) => `<option value="${idx}">#${d.numero} - ${d.nombre}</option>`).join("");
     }
 
-    function renderReciboSemanalPreview() {
-      const nomKey = document.getElementById("reciboNominaSelect").value;
-      const idx = document.getElementById("reciboEmpSelect").value;
-      const container = document.getElementById("reciboSemanalPaper");
-
-      if (!nomKey || idx === "") return;
-      const nom = STATE.nominas[nomKey];
-      const d = nom.detalle[idx];
+    function construirHTMLReciboSemanal(nom, d) {
       const descSem = Number(d.descPrestamoSemanal ?? d.descPrestamo ?? 0);
       const descFijo = Number(d.descPrestamoFijo ?? 0);
       const saldoFijoRestante = d.saldoDeudorFijoPost !== undefined ? Number(d.saldoDeudorFijoPost) : Number(d.saldoDeudorFijo || 0);
@@ -2949,7 +3009,7 @@
       const empActual = STATE.empleados[d.empKey];
       const balVac = empActual ? calcularBalanceVacacionesEmpleado(d.empKey, empActual) : { diasTomados: d.diasVacTomadosAnio || 0, disponible: d.diasVacDisponibles || 0 };
 
-      container.innerHTML = `
+      return `
         <div class="recibo-header">
           <div>
             <h2 style="margin:0; font-size:1.3rem; letter-spacing:1px;">ARGUE</h2>
@@ -3034,6 +3094,47 @@
       `;
     }
 
+    function renderReciboSemanalPreview() {
+      const nomKey = document.getElementById("reciboNominaSelect").value;
+      const idx = document.getElementById("reciboEmpSelect").value;
+      const container = document.getElementById("reciboSemanalPaper");
+
+      if (!nomKey || idx === "") return;
+      const nom = STATE.nominas[nomKey];
+      const d = nom.detalle[idx];
+      container.innerHTML = construirHTMLReciboSemanal(nom, d);
+    }
+
+    function imprimirLoteNominaSemanal() {
+      const nomKey = document.getElementById("reciboNominaSelect").value;
+      const printZone = document.getElementById("printIsolatedZone");
+
+      if (!nomKey || !STATE.nominas[nomKey]) {
+        alert("Primero selecciona una nómina cerrada en el menú desplegable.");
+        return;
+      }
+
+      const nom = STATE.nominas[nomKey];
+      const detalle = nom.detalle || [];
+      if (detalle.length === 0) {
+        alert("La nómina seleccionada no tiene empleados registrados.");
+        return;
+      }
+
+      printZone.innerHTML = detalle.map(d => `
+        <div class="recibo-paper recibo-lote-page">
+          ${construirHTMLReciboSemanal(nom, d)}
+        </div>
+      `).join("");
+
+      const tituloOriginal = document.title;
+      document.title = "\u200E";
+      window.print();
+      setTimeout(() => {
+        document.title = tituloOriginal;
+      }, 300);
+    }
+
     function renderSelectCortesMensuales() {
       const sel = document.getElementById("reciboMensualCorteSelect");
       const cortes = Object.keys(STATE.bonosMensuales).reverse();
@@ -3112,7 +3213,7 @@
       `;
     }
 
-    // IMPRESIÓN AISLADA EN CONTENEDOR DEDICADO (1 SOLA HOJA SIN FUGA DE DATOS DE OTROS EMPLEADOS)
+    // IMPRESIÓN AISLADA LIMPIA SIN TÍTULO DE PESTAÑA NI URL
     function imprimirDocumento(elementId) {
       const target = document.getElementById(elementId);
       const printZone = document.getElementById("printIsolatedZone");
@@ -3123,7 +3224,12 @@
       clon.removeAttribute("id");
       printZone.appendChild(clon);
 
+      const tituloOriginal = document.title;
+      document.title = "\u200E";
       window.print();
+      setTimeout(() => {
+        document.title = tituloOriginal;
+      }, 300);
     }
 
     // =========================================================================
