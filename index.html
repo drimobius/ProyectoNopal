@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MIRZARD | Sistema Integral de Nóminas, Préstamos e Incidencias</title>
+  <title>ARGUE | Sistema Integral de Nóminas, Préstamos e Incidencias</title>
   <style>
     :root {
       --bg-main: #0f172a;
@@ -42,7 +42,7 @@
       display: flex; flex-direction: column; padding: 20px 14px; flex-shrink: 0;
     }
     .brand { padding: 0 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-    .brand h2 { font-size: 1.2rem; color: var(--primary); letter-spacing: 1px; }
+    .brand h2 { font-size: 1.25rem; color: var(--primary); letter-spacing: 1.5px; }
     .brand span { font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px; }
     .role-pill {
       display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px;
@@ -103,13 +103,6 @@
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
     input[readonly] { opacity: 0.75; cursor: not-allowed; background: #090e1a; }
 
-    .checkbox-pill {
-      display: flex; align-items: center; gap: 8px; background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35); padding: 7px 12px; border-radius: 8px;
-      font-size: 0.82rem; color: var(--primary); cursor: pointer; font-weight: 600;
-    }
-    .checkbox-pill input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
-
     /* BUTTONS */
     .btn {
       padding: 9px 15px; border-radius: 8px; border: none; font-size: 0.86rem; font-weight: 600;
@@ -140,6 +133,7 @@
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
     th { color: var(--text-muted); font-weight: 600; background: rgba(15, 23, 42, 0.5); white-space: nowrap; }
     tr:hover td { background: rgba(255,255,255,0.02); }
+    tfoot td { background: rgba(245, 158, 11, 0.12); font-weight: 700; color: var(--primary); border-top: 2px solid var(--primary); }
 
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; display: inline-block; }
     .badge-alta { background: rgba(16, 185, 129, 0.15); color: var(--success); }
@@ -154,20 +148,47 @@
 
     .editable-cell { width: 92px; padding: 5px 7px; font-size: 0.83rem; text-align: right; }
 
-    /* DOCUMENTOS IMPRIMIBLES */
+    /* CALENDARIO DE GERENTE (FALTAS Y VACACIONES) */
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px;
+    }
+    .cal-day-header {
+      text-align: center; font-size: 0.76rem; font-weight: 700; color: var(--primary);
+      padding: 6px; background: var(--bg-input); border-radius: 6px;
+    }
+    .cal-cell {
+      min-height: 92px; background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px; font-size: 0.75rem; display: flex; flex-direction: column; gap: 4px;
+    }
+    .cal-cell.empty { opacity: 0.35; }
+    .cal-num { font-weight: 700; color: var(--text-muted); font-size: 0.8rem; }
+    .cal-ev-vac {
+      background: rgba(16, 185, 129, 0.2); border-left: 3px solid var(--success);
+      color: #a7f3d0; padding: 2px 5px; border-radius: 4px; font-size: 0.71rem;
+    }
+    .cal-ev-falta {
+      background: rgba(239, 68, 68, 0.2); border-left: 3px solid var(--danger);
+      color: #fecaca; padding: 2px 5px; border-radius: 4px; font-size: 0.71rem;
+    }
+
+    /* DOCUMENTOS IMPRIMIBLES (LIMPIOS SIN NOMBRE DE EMPRESA) */
     .recibo-paper {
-      background: #ffffff; color: #0f172a; padding: 28px 32px; border-radius: 8px;
+      background: #ffffff; color: #0f172a; padding: 26px 30px; border-radius: 8px;
       max-width: 820px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
     .recibo-header {
-      display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a;
+      display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a;
       padding-bottom: 10px; margin-bottom: 14px;
     }
-    .recibo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.84rem; margin-bottom: 14px; }
-    .recibo-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.83rem; }
-    .recibo-table th { background: #e2e8f0 !important; color: #0f172a !important; padding: 7px 9px; border: 1px solid #cbd5e1; }
-    .recibo-table td { padding: 7px 9px; border: 1px solid #cbd5e1; color: #0f172a !important; background: #ffffff !important; }
-    .recibo-footer { margin-top: 34px; display: flex; justify-content: space-between; text-align: center; font-size: 0.8rem; }
+    .recibo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.83rem; margin-bottom: 12px; }
+    .recibo-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 0.82rem; }
+    .recibo-table th { background: #e2e8f0 !important; color: #0f172a !important; padding: 6px 8px; border: 1px solid #cbd5e1; }
+    .recibo-table td { padding: 6px 8px; border: 1px solid #cbd5e1; color: #0f172a !important; background: #ffffff !important; }
+    .recibo-vac-box {
+      border: 1px solid #cbd5e1; background: #f8fafc !important; padding: 8px 12px; border-radius: 6px;
+      font-size: 0.8rem; margin-bottom: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .recibo-footer { margin-top: 32px; display: flex; justify-content: space-between; text-align: center; font-size: 0.8rem; }
     .firma-line { width: 230px; border-top: 1px solid #0f172a; padding-top: 6px; color: #0f172a; }
 
     /* IMPRESIÓN LIMPIA EN 1 SOLA HOJA BLANCA SIN SEGUNDA PÁGINA NEGRA */
@@ -228,7 +249,7 @@
   <!-- OVERLAY DE LOGIN -->
   <div id="loginOverlay" class="overlay">
     <div class="modal-box">
-      <h1>MIRZARD</h1>
+      <h1>ARGUE</h1>
       <p>Sistema Integral de Nóminas, Préstamos, Vacaciones e Incidencias</p>
       <form onsubmit="iniciarSesion(event)">
         <div class="form-group" style="margin-bottom: 14px;">
@@ -264,7 +285,7 @@
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="brand">
-      <h2>MIRZARD</h2>
+      <h2>ARGUE</h2>
       <span>Control de Nómina e Incidencias</span>
       <div class="role-pill" id="badgeRolActual">Rol</div>
     </div>
@@ -272,12 +293,12 @@
     <nav class="nav-menu" id="navMenu">
       <button class="nav-btn active" data-tab="dashboard" data-roles="SuperAdmin,Admin,RH">📊 Resumen General</button>
       <button class="nav-btn" data-tab="empleados" data-roles="SuperAdmin,Admin,RH">👷 Alta y Plantilla</button>
-      <button class="nav-btn" data-tab="bonos" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">🚛 Bonos Viajes y Mensual</button>
+      <button class="nav-btn" data-tab="bonos" data-roles="SuperAdmin,Admin,RH,GerenteOperativo,Operativo">🚛 Bonos Viajes y Mensual</button>
       <button class="nav-btn" data-tab="prestamos" data-roles="SuperAdmin,Admin,RH,GerenteOperativo,Operativo">💸 Préstamos Semanales y Fijos</button>
       <button class="nav-btn" data-tab="incidencias" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">⏱️ Incidencias y Horas Extras</button>
-      <button class="nav-btn" data-tab="vacaciones" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">🌴 Control de Vacaciones</button>
+      <button class="nav-btn" data-tab="vacaciones" data-roles="SuperAdmin,Admin,RH,GerenteOperativo">🌴 Vacaciones y Calendario</button>
       <button class="nav-btn" data-tab="nomina" data-roles="SuperAdmin,Admin,RH">💰 Cálculo de Nómina</button>
-      <button class="nav-btn" data-tab="recibos" data-roles="SuperAdmin,Admin,RH,Operativo">🧾 Recibos Semanal / Mensual</button>
+      <button class="nav-btn" data-tab="recibos" data-roles="SuperAdmin,Admin,RH">🧾 Recibos Semanal / Mensual</button>
       <button class="nav-btn" data-tab="calculadora" data-roles="SuperAdmin,Admin,RH">🧮 Calculadora Salarial</button>
       <button class="nav-btn" data-tab="configuracion" data-roles="SuperAdmin,Admin">⚙️ Configuración y Usuarios</button>
     </nav>
@@ -316,8 +337,31 @@
             <div class="value" id="kpiPrestamos">$0.00</div>
           </div>
           <div class="kpi-card">
-            <div class="label">Incidencias Registradas</div>
-            <div class="value" id="kpiIncidencias">0</div>
+            <div class="label">Cambios Sueldo Pendientes</div>
+            <div class="value" id="kpiSueldosPendientes" style="color: var(--primary);">0</div>
+          </div>
+        </div>
+
+        <!-- BANDEJA DE AUTORIZACIÓN DE CAMBIOS DE SUELDO (SOLO ADMIN / SUPERADMIN) -->
+        <div class="card" id="cardAutorizacionSueldos" style="display: none; border-color: var(--primary);">
+          <div class="card-header">
+            <h3>🔐 Solicitudes de Cambio de Sueldo Pendientes de Autorización (Dirección)</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha Solicitud</th>
+                  <th># Emp</th>
+                  <th>Empleado</th>
+                  <th>Solicitado por</th>
+                  <th>Sueldo Actual</th>
+                  <th>Nuevo Sueldo Propuesto</th>
+                  <th>Acción Dirección</th>
+                </tr>
+              </thead>
+              <tbody id="tablaCambiosSueldoBody"></tbody>
+            </table>
           </div>
         </div>
 
@@ -329,8 +373,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>Año / Semana</th>
-                  <th>Fecha Cierre</th>
+                  <th>Año / Sem. Fiscal</th>
+                  <th>Periodo (Sáb - Vie)</th>
                   <th>Empleados Pagados</th>
                   <th>Total Percepciones</th>
                   <th>Total Deducciones</th>
@@ -352,6 +396,10 @@
               <input type="text" id="nuevoTipoEmpInput" placeholder="Nuevo tipo de empleado..." style="padding: 6px 10px; font-size: 0.82rem;">
               <button class="btn btn-secondary btn-sm" onclick="agregarTipoEmpleado()">+ Crear Tipo Empleado</button>
             </div>
+          </div>
+
+          <div class="alert-box">
+            <strong>Control Salarial:</strong> Si el perfil de <strong>RH</strong> modifica el Sueldo Base Semanal de un empleado existente, la modificación quedará en estado <strong>Pendiente de Autorización</strong> hasta que el <strong>Dueño (Admin)</strong> la apruebe.
           </div>
 
           <form id="formEmpleado" onsubmit="guardarEmpleado(event)">
@@ -403,7 +451,7 @@
               </div>
               <div class="form-group">
                 <label>Puesto *</label>
-                <input type="text" id="empPuesto" required placeholder="Ej. Operador Tortón">
+                <input type="text" id="empPuesto" required placeholder="Ej. Chofer Torton / Chofer Camioneta">
               </div>
               <div class="form-group">
                 <label>Jefe Directo *</label>
@@ -416,7 +464,8 @@
               <div class="form-group">
                 <label>Esquema de Bono Semanal *</label>
                 <select id="empEsquemaBono" required>
-                  <option value="CHOFERES">Choferes (Viajes > 5 * $120)</option>
+                  <option value="CHOFER_TORTON">Chofer Torton (Viajes > 5 * $120)</option>
+                  <option value="CHOFER_CAMIONETA">Chofer Camioneta (Viajes > 5 * $120)</option>
                   <option value="GERENTE">Gerente ((Viajes * 50 - 100) * 2)</option>
                   <option value="ADMINISTRATIVO">Administrativo (Viajes * 50 - 100)</option>
                   <option value="RH">Recursos Humanos ((Viajes * 50 - 100) * 1.5)</option>
@@ -490,15 +539,15 @@
       <!-- 3. BONOS SEMANALES Y BONO DE DESEMPEÑO MENSUAL -->
       <section id="tab-bonos" class="screen">
         <div class="subtabs">
-          <button class="subtab-btn active" onclick="cambiarSubtabBonos('semanal', this)">🚛 Bonos Semanales por Viajes</button>
-          <button class="subtab-btn" onclick="cambiarSubtabBonos('mensual', this)">🏆 Bono Mensual Fijo (No Gravado)</button>
+          <button class="subtab-btn active" onclick="cambiarSubtabBonos('semanal', this)">🚛 Viajes y Bonos Semanales</button>
+          <button class="subtab-btn" id="btnSubtabBonoMensual" onclick="cambiarSubtabBonos('mensual', this)">🏆 Bono Mensual Fijo (No Gravado)</button>
         </div>
 
         <!-- SUBTAB BONO SEMANAL -->
         <div id="subtab-bono-semanal">
           <div class="card">
             <div class="card-header">
-              <h3>Registro y Cálculo Automático de Bonos por Viajes / Camiones</h3>
+              <h3>Registro de Viajes / Camiones y Cálculo Automático de Bonos</h3>
             </div>
             <form onsubmit="registrarBonoSemanal(event)">
               <div class="form-grid">
@@ -511,7 +560,7 @@
                   <input type="number" id="bonoAnio" value="2026" required>
                 </div>
                 <div class="form-group">
-                  <label>Semana del Año (1-53) *</label>
+                  <label>Semana Fiscal (1-53) *</label>
                   <input type="number" id="bonoSemana" min="1" max="53" required>
                 </div>
                 <div class="form-group">
@@ -528,20 +577,25 @@
                 </div>
               </div>
               <div style="margin-top: 16px;">
-                <button type="submit" class="btn btn-primary">✅ Guardar Bono Semanal en Historial</button>
+                <button type="submit" class="btn btn-primary">✅ Guardar Viajes y Bono Semanal</button>
               </div>
             </form>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h3>Historial de Bonos Semanales Calculados</h3>
+              <h3>Historial de Bonos Semanales y Suma Total por Corte</h3>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <input type="number" id="filtroBonoAnio" placeholder="Año (Ej. 2026)" style="width: 120px;" oninput="renderTablaBonos()">
+                <input type="number" id="filtroBonoSemana" placeholder="Sem. Fiscal" style="width: 120px;" oninput="renderTablaBonos()">
+                <button class="btn btn-outline btn-sm" onclick="limpiarFiltroBonos()">Ver Todos</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th>Año / Semana</th>
+                    <th>Año / Sem. Fiscal</th>
                     <th># Emp</th>
                     <th>Empleado</th>
                     <th>Categoría Bono</th>
@@ -551,6 +605,7 @@
                   </tr>
                 </thead>
                 <tbody id="tablaBonosBody"></tbody>
+                <tfoot id="tfootBonosBody"></tfoot>
               </table>
             </div>
           </div>
@@ -561,14 +616,14 @@
           <div class="card">
             <div class="card-header">
               <h3>Gestión de Bono Mensual Fijo (No Gravado)</h3>
-              <div style="display: flex; gap: 10px; align-items: center;">
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
                 <label style="font-size: 0.82rem;">Mes / Año:</label>
                 <input type="month" id="bonoMensualPeriodo" value="2026-12">
                 <button class="btn btn-success btn-sm" onclick="guardarCorteBonoMensual()">💾 Guardar Corte Mensual para Recibos</button>
               </div>
             </div>
             <div class="alert-box">
-              <strong>Regla de Bono Mensual:</strong> Se toma íntegro del perfil de cada empleado sin descuentos por incidencias. El Administrador puede ajustar el monto directamente en la tabla antes de guardar el corte mensual.
+              <strong>Regla de Bono Mensual:</strong> Se toma íntegro del perfil de cada empleado sin descuentos por incidencias. El total del corte mensual se suma automáticamente al pie de la tabla.
             </div>
             <div class="table-wrap">
               <table>
@@ -582,28 +637,26 @@
                   </tr>
                 </thead>
                 <tbody id="tablaBonoMensualBody"></tbody>
+                <tfoot id="tfootBonoMensualBody"></tfoot>
               </table>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. PRÉSTAMOS SEMANALES Y FIJOS (MÚLTIPLES DIARIOS + ACUMULADO) -->
+      <!-- 4. PRÉSTAMOS SEMANALES Y FIJOS (CON FILTROS Y DESGLOSE) -->
       <section id="tab-prestamos" class="screen">
         <div class="subtabs">
-          <button class="subtab-btn active" onclick="cambiarSubtabPrestamos('registro', this)">💸 Solicitud Diaria y Control de Préstamos</button>
-          <button class="subtab-btn" onclick="cambiarSubtabPrestamos('reporteFijos', this)">📑 Reporte Ejecutivo Préstamos Fijos</button>
-          <button class="subtab-btn" onclick="cambiarSubtabPrestamos('reciboPrestamo', this)">🖨️ Recibo Desglosado de Préstamos</button>
+          <button class="subtab-btn active" onclick="cambiarSubtabPrestamos('registro', this)">💸 Solicitud y Control de Préstamos</button>
+          <button class="subtab-btn" id="btnSubtabReporteFijos" onclick="cambiarSubtabPrestamos('reporteFijos', this)">📑 Reporte Ejecutivo Préstamos Fijos</button>
+          <button class="subtab-btn" id="btnSubtabReciboPrestamo" onclick="cambiarSubtabPrestamos('reciboPrestamo', this)">🖨️ Recibo Desglosado de Préstamos</button>
         </div>
 
         <!-- SUBTAB REGISTRO -->
         <div id="subtab-prest-registro">
           <div class="card">
             <div class="card-header">
-              <h3>Registro de Préstamo Semanal (Múltiples por día/semana) y Préstamo Fijo</h3>
-            </div>
-            <div class="alert-box">
-              <strong>Préstamos Diarios Múltiples:</strong> Puedes registrar varios préstamos en el mismo día o en distintos días de la semana para un mismo trabajador. El sistema suma automáticamente el acumulado y valida que no exceda el límite configurado por Ignacio sin autorización de Administrador.
+              <h3 id="tituloFormPrestamos">Registro de Préstamo Semanal (Múltiples por día/semana) y Préstamo Fijo</h3>
             </div>
             <form onsubmit="intentarRegistrarPrestamo(event)">
               <div class="form-grid">
@@ -615,7 +668,7 @@
                   <label>Tipo de Préstamo *</label>
                   <select id="prestamoTipo" required onchange="ajustarCamposPrestamo()">
                     <option value="Préstamo Semanal">Préstamo Semanal (Adelanto 100% siguiente nómina)</option>
-                    <option value="Préstamo Fijo">Préstamo Fijo (A plazos semanales)</option>
+                    <option value="Préstamo Fijo">Préstamo Fijo (Descuento manual en nómina)</option>
                   </select>
                 </div>
                 <div class="form-group">
@@ -623,10 +676,10 @@
                   <input type="text" id="prestamoLimiteInfo" readonly style="color: var(--primary); font-weight: 600;">
                 </div>
                 <div class="form-group">
-                  <label>Año / Semana de Nómina *</label>
+                  <label>Año / Semana Fiscal *</label>
                   <div style="display: flex; gap: 6px;">
                     <input type="number" id="prestamoAnio" value="2026" style="width: 55%;" required>
-                    <input type="number" id="prestamoSemana" value="50" min="1" max="53" style="width: 45%;" required onchange="mostrarInfoLimitesPrestamo()">
+                    <input type="number" id="prestamoSemana" value="52" min="1" max="53" style="width: 45%;" required onchange="mostrarInfoLimitesPrestamo()">
                   </div>
                 </div>
                 <div class="form-group">
@@ -638,16 +691,16 @@
                   <input type="number" step="0.01" id="prestamoTotal" required oninput="calcularDescuentoPrestamo()">
                 </div>
                 <div class="form-group">
-                  <label>Semanas a Liquidar *</label>
+                  <label>Semanas Estimadas *</label>
                   <input type="number" id="prestamoSemanas" value="1" min="1" readonly required oninput="calcularDescuentoPrestamo()">
                 </div>
                 <div class="form-group">
-                  <label>Descuento Semanal (MXN) *</label>
+                  <label>Referencia Abono Semanal (MXN)</label>
                   <input type="number" step="0.01" id="prestamoDescuentoSem" required>
                 </div>
               </div>
               <div style="margin-top: 16px;">
-                <button type="submit" class="btn btn-primary">💸 Registrar Préstamo y Ver Recibo Desglosado</button>
+                <button type="submit" class="btn btn-primary">💸 Registrar Préstamo</button>
               </div>
             </form>
           </div>
@@ -655,19 +708,33 @@
           <div class="card">
             <div class="card-header">
               <h3>Bitácora de Movimientos de Préstamos</h3>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <input type="text" id="filtroPrestamoTexto" placeholder="Buscar # emp o nombre..." style="width: 190px;" oninput="renderTablaPrestamos()">
+                <select id="filtroPrestamoTipo" onchange="renderTablaPrestamos()">
+                  <option value="">Todos los Tipos</option>
+                  <option value="Préstamo Semanal">Préstamo Semanal</option>
+                  <option value="Préstamo Fijo">Préstamo Fijo</option>
+                </select>
+                <select id="filtroPrestamoEstatus" onchange="renderTablaPrestamos()">
+                  <option value="">Todos los Estatus</option>
+                  <option value="Activo">Activo (Con Saldo)</option>
+                  <option value="Liquidado">Liquidado</option>
+                </select>
+                <input type="number" id="filtroPrestamoSemana" placeholder="Sem. Fiscal" style="width: 110px;" oninput="renderTablaPrestamos()">
+              </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th>Fecha</th>
-                    <th>Sem.</th>
+                    <th>Sem. Fiscal</th>
                     <th># Emp</th>
                     <th>Empleado</th>
                     <th>Tipo</th>
                     <th>Monto Solicitado</th>
-                    <th>Desc. Semanal</th>
-                    <th>Saldo Pendiente</th>
+                    <th>Ref. Semanal</th>
+                    <th>Saldo Deudor</th>
                     <th>Estatus</th>
                     <th>Recibo / Acción</th>
                   </tr>
@@ -682,7 +749,7 @@
         <div id="subtab-prest-reporteFijos" style="display: none;">
           <div class="card">
             <div class="card-header">
-              <h3>Reporte Ejecutivo de Préstamos Fijos (Saldos, Abonos y Límites Acordados)</h3>
+              <h3>Reporte Ejecutivo de Préstamos Fijos (Saldos Deudores, Abonos Manuales y Límites)</h3>
             </div>
             <div class="table-wrap">
               <table>
@@ -694,7 +761,7 @@
                     <th>Saldo Inicial (Otorgado)</th>
                     <th>Nuevos Préstamos Activos</th>
                     <th>Abonado Acumulado</th>
-                    <th>Saldo Insoluto Actual</th>
+                    <th>Saldo Deudor Actual</th>
                     <th>Disponible s/ Límite</th>
                   </tr>
                 </thead>
@@ -722,12 +789,12 @@
       <section id="tab-incidencias" class="screen">
         <div class="card">
           <div class="card-header">
-            <h3>Registro de Incidencias y Cálculo de Horas Extras (46 hrs/sem)</h3>
+            <h3>Registro de Incidencias, Faltas y Horas Extras (46 hrs/sem)</h3>
             <button class="btn btn-warning btn-sm" onclick="abrirModalSinChecada()">⚠️ Registrar Ausencia de Checada</button>
           </div>
 
           <div class="alert-box">
-            <strong>Fórmula Horas Extras MIRZARD:</strong> Semana laboral estándar de <strong>46 horas</strong> para toda la plantilla ($\text{Hora Normal} = \frac{\text{Sueldo Semanal}}{46}$). Las primeras <strong>9 horas extras</strong> de la semana se pagan al <strong>doble (200%)</strong> y a partir de la <strong>hora 10 en adelante al triple (300%)</strong>.
+            <strong>Fórmula Horas Extras:</strong> Semana laboral estándar de <strong>46 horas</strong> ($\text{Hora Normal} = \frac{\text{Sueldo Semanal}}{46}$). Las primeras <strong>9 horas extras</strong> de la semana se pagan al <strong>doble (200%)</strong> y a partir de la <strong>hora 10 en adelante al triple (300%)</strong>. Las faltas registradas con fecha aparecen automáticamente en el <strong>Calendario del Gerente</strong>.
           </div>
 
           <form onsubmit="registrarIncidencia(event)">
@@ -737,11 +804,15 @@
                 <select id="incEmpSelect" required onchange="actualizarPreviewIncidencia()"></select>
               </div>
               <div class="form-group">
+                <label>Fecha de Incidencia *</label>
+                <input type="date" id="incFecha" required onchange="sincronizarSemanaDesdeFecha('incFecha', 'incAnio', 'incSemana')">
+              </div>
+              <div class="form-group">
                 <label>Año *</label>
                 <input type="number" id="incAnio" value="2026" required>
               </div>
               <div class="form-group">
-                <label>Semana *</label>
+                <label>Semana Fiscal *</label>
                 <input type="number" id="incSemana" min="1" max="53" required>
               </div>
               <div class="form-group">
@@ -784,7 +855,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>Año / Sem</th>
+                  <th>Fecha / Sem. Fiscal</th>
                   <th># Emp</th>
                   <th>Empleado</th>
                   <th>Incidencia</th>
@@ -800,112 +871,145 @@
         </div>
       </section>
 
-      <!-- 6. CONTROL DE VACACIONES (INCLUYE MEDIOS DÍAS 0.5 Y PRIMA SEPARADA) -->
+      <!-- 6. CONTROL DE VACACIONES Y CALENDARIO DE GERENTE -->
       <section id="tab-vacaciones" class="screen">
-        <div class="card">
-          <div class="card-header">
-            <h3>Movimiento y Solicitud de Vacaciones (Permite Medios Días 0.5)</h3>
-          </div>
-          <div class="alert-box">
-            <strong>Regla Vacacional:</strong> Puedes capturar días completos (1, 2, 3...) o <strong>medios días (0.5, 1.5, 2.5...)</strong>. El goce de vacaciones descuenta el saldo disponible sin afectar la nómina semanal; el pago de <strong>Prima Vacacional (25%)</strong> se emite únicamente cuando se seleccione la modalidad correspondiente.
-          </div>
-          <form onsubmit="registrarMovimientoVacaciones(event)">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>Empleado *</label>
-                <select id="vacEmpSelect" required onchange="actualizarBalanceVacacionesPreview()"></select>
-              </div>
-              <div class="form-group">
-                <label>Balance Disponible Actual</label>
-                <input type="text" id="vacBalancePreview" readonly style="color: var(--success); font-weight: 700;">
-              </div>
-              <div class="form-group">
-                <label>Tipo de Trámite *</label>
-                <select id="vacTipoMovimiento" required>
-                  <option value="Goce de Vacaciones">Solicitud de Goce de Vacaciones (Descuenta saldo, sin prima)</option>
-                  <option value="Pago Prima Vacacional">Pago de Prima Vacacional 25% (Cuando corresponda)</option>
-                  <option value="Pago de Vacaciones">Liquidación de Días de Vacaciones + Prima 25% (Descuenta saldo)</option>
-                  <option value="Revision Anual">Revisión Anual de Balance (Solo comprobante informativo)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Año / Semana de Aplicación *</label>
-                <div style="display: flex; gap: 6px;">
-                  <input type="number" id="vacAnio" value="2026" style="width: 50%;" required>
-                  <input type="number" id="vacSemana" value="50" min="1" max="53" style="width: 50%;" required>
+        <div class="subtabs">
+          <button class="subtab-btn active" onclick="cambiarSubtabVacaciones('gestion', this)">🌴 Solicitud y Balance Vacacional</button>
+          <button class="subtab-btn" onclick="cambiarSubtabVacaciones('calendario', this)">📅 Calendario de Faltas y Vacaciones Programadas</button>
+        </div>
+
+        <!-- SUBTAB GESTIÓN VACACIONAL -->
+        <div id="subtab-vac-gestion">
+          <div class="card">
+            <div class="card-header">
+              <h3>Movimiento y Solicitud de Vacaciones (Permite Medios Días 0.5)</h3>
+            </div>
+            <form onsubmit="registrarMovimientoVacaciones(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Empleado *</label>
+                  <select id="vacEmpSelect" required onchange="actualizarBalanceVacacionesPreview()"></select>
+                </div>
+                <div class="form-group">
+                  <label>Balance Disponible Actual</label>
+                  <input type="text" id="vacBalancePreview" readonly style="color: var(--success); font-weight: 700;">
+                </div>
+                <div class="form-group">
+                  <label>Tipo de Trámite *</label>
+                  <select id="vacTipoMovimiento" required>
+                    <option value="Goce de Vacaciones">Solicitud de Goce de Vacaciones (Descuenta saldo, sin prima)</option>
+                    <option value="Pago Prima Vacacional">Pago de Prima Vacacional 25% (Cuando corresponda)</option>
+                    <option value="Pago de Vacaciones">Liquidación de Días de Vacaciones + Prima 25% (Descuenta saldo)</option>
+                    <option value="Revision Anual">Revisión Anual de Balance (Solo comprobante informativo)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Fecha Inicio / Programada *</label>
+                  <input type="date" id="vacFechaInicio" required onchange="sincronizarSemanaDesdeFecha('vacFechaInicio', 'vacAnio', 'vacSemana')">
+                </div>
+                <div class="form-group">
+                  <label>Año / Semana Fiscal *</label>
+                  <div style="display: flex; gap: 6px;">
+                    <input type="number" id="vacAnio" value="2026" style="width: 50%;" required>
+                    <input type="number" id="vacSemana" value="52" min="1" max="53" style="width: 50%;" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Días a Tomar / Pagar (Ej. 0.5, 1, 1.5) *</label>
+                  <input type="number" step="0.5" id="vacDiasSolicitados" value="1" min="0" required>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Observaciones / Turno *</label>
+                  <input type="text" id="vacObservaciones" required placeholder="Ej. Vacaciones programadas / Medio día vespertino">
                 </div>
               </div>
-              <div class="form-group">
-                <label>Días a Tomar / Pagar (Ej. 0.5, 1, 1.5) *</label>
-                <input type="number" step="0.5" id="vacDiasSolicitados" value="0.5" min="0" required>
+              <div style="margin-top: 16px;">
+                <button type="submit" class="btn btn-primary">🌴 Registrar Movimiento y Generar Recibo Vacacional</button>
               </div>
-              <div class="form-group">
-                <label>Fecha(s) / Observaciones *</label>
-                <input type="text" id="vacObservaciones" required placeholder="Ej. Medio día viernes 18 de diciembre (turno vespertino)">
-              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Balance Anual de Vacaciones por Empleado</h3>
             </div>
-            <div style="margin-top: 16px;">
-              <button type="submit" class="btn btn-primary">🌴 Registrar Movimiento y Generar Recibo Vacacional</button>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th># Emp</th>
+                    <th>Empleado</th>
+                    <th>Antigüedad</th>
+                    <th>Días LFT</th>
+                    <th>Días No Oficiales Desc.</th>
+                    <th>Días Tomados/Pagados</th>
+                    <th>Saldo Disponible</th>
+                    <th>Recibo</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaBalanceVacacionesBody"></tbody>
+              </table>
             </div>
-          </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Vista Previa Recibo Oficial de Vacaciones</h3>
+              <button class="btn btn-primary" onclick="imprimirDocumento('reciboVacacionesPaper')">🖨️ Imprimir en 1 Hoja</button>
+            </div>
+            <div id="reciboVacacionesPaper" class="recibo-paper">
+              <p style="text-align: center; color: #64748b;">Registra un trámite vacacional o haz clic en "Imprimir Estado" en la tabla superior.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <h3>Balance Anual de Vacaciones por Empleado</h3>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th># Emp</th>
-                  <th>Empleado</th>
-                  <th>Antigüedad</th>
-                  <th>Días LFT</th>
-                  <th>Días No Oficiales Desc.</th>
-                  <th>Días Tomados/Pagados</th>
-                  <th>Saldo Disponible</th>
-                  <th>Recibo</th>
-                </tr>
-              </thead>
-              <tbody id="tablaBalanceVacacionesBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>Vista Previa Recibo Oficial de Vacaciones</h3>
-            <button class="btn btn-primary" onclick="imprimirDocumento('reciboVacacionesPaper')">🖨️ Imprimir en 1 Hoja</button>
-          </div>
-          <div id="reciboVacacionesPaper" class="recibo-paper">
-            <p style="text-align: center; color: #64748b;">Registra un trámite vacacional o haz clic en "Imprimir Estado" en la tabla superior.</p>
+        <!-- SUBTAB CALENDARIO DE GERENTE -->
+        <div id="subtab-vac-calendario" style="display: none;">
+          <div class="card">
+            <div class="card-header">
+              <h3>📅 Calendario de Faltas, Incidencias y Vacaciones Programadas</h3>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <label style="font-size: 0.82rem;">Mes a Consultar:</label>
+                <input type="month" id="calMesSelector" value="2026-12" onchange="renderCalendarioGerente()">
+              </div>
+            </div>
+            <div class="alert-box">
+              <strong>Vista Operativa de Gerencia:</strong> Muestra en <span style="color:#a7f3d0; font-weight:700;">Verde</span> las vacaciones programadas/solicitadas y en <span style="color:#fecaca; font-weight:700;">Rojo</span> las faltas, incapacidades y ausencias de checador registradas en el mes.
+            </div>
+            <div id="calendarioGerenteContainer"></div>
           </div>
         </div>
       </section>
 
-      <!-- 7. CÁLCULO Y CIERRE DE NÓMINA SEMANAL (CON INFONAVIT BIMESTRAL Y QUINTA SEMANA) -->
+      <!-- 7. CÁLCULO Y CIERRE DE NÓMINA SEMANAL (SÁBADO A VIERNES + INFONAVIT SUA BIMESTRAL) -->
       <section id="tab-nomina" class="screen">
         <div class="card">
           <div class="card-header">
-            <h3>Generador Automático de Nómina Semanal (Editable por Admin/RH)</h3>
+            <h3>Generador Automático de Nómina Semanal (Corte Sábado a Viernes)</h3>
             <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <label style="font-size: 0.82rem;">Fecha Viernes de Pago:</label>
+              <input type="date" id="nomFechaViernes" onchange="actualizarDatosSemanaFiscalNomina()">
               <label style="font-size: 0.82rem;">Año:</label>
-              <input type="number" id="nomAnio" value="2026" style="width: 80px;">
-              <label style="font-size: 0.82rem;">Semana:</label>
-              <input type="number" id="nomSemana" value="50" min="1" max="53" style="width: 70px;">
-              <label style="font-size: 0.82rem;">Semanas Bimestre:</label>
-              <select id="nomSemanasBimestre" style="width: 110px;">
-                <option value="8" selected>8 Semanas</option>
-                <option value="9">9 Semanas</option>
+              <input type="number" id="nomAnio" value="2026" style="width: 78px;">
+              <label style="font-size: 0.82rem;">Sem. Fiscal:</label>
+              <input type="number" id="nomSemana" value="52" min="1" max="53" style="width: 68px;">
+              <label style="font-size: 0.82rem;">Bimestre INFONAVIT:</label>
+              <select id="nomBimestreDias" style="width: 175px;">
+                <option value="59">Ene-Feb (59 días)</option>
+                <option value="60">Ene-Feb Bisiesto (60 días)</option>
+                <option value="61" selected>Mar-Abr / May-Jun / Sep-Oct / Nov-Dic (61 días)</option>
+                <option value="62">Jul-Ago (62 días)</option>
               </select>
-              <label class="checkbox-pill">
-                <input type="checkbox" id="nomQuintaSemana">
-                5ta Semana del Mes (No descontar INFONAVIT)
-              </label>
               <button class="btn btn-secondary" onclick="generarPreNomina()">⚡ Calcular Pre-Nómina</button>
               <button class="btn btn-success" onclick="cerrarYGuardarNomina()">🔒 Cerrar y Guardar Nómina</button>
             </div>
+          </div>
+
+          <div class="alert-box">
+            <strong>Reglas Aplicadas en Pre-Nómina:</strong><br>
+            • <strong>Periodo Sábado a Viernes:</strong> Identificado por su <strong>Semana Fiscal</strong>.<br>
+            • <strong>INFONAVIT Bimestral Oficial:</strong> $\frac{\text{Cuota Bimestral}}{\text{Días del Bimestre}} \times 7\text{ días}$ (editable en la celda).<br>
+            • <strong>Préstamo Fijo Manual:</strong> Arranca en <code>$0.00</code> mostrando el <strong>Saldo Deudor</strong> debajo para que captures manualmente cuánto abona el empleado esta semana.
           </div>
 
           <div class="table-wrap">
@@ -921,7 +1025,7 @@
                   <th>Desc. Incid.</th>
                   <th>INFONAVIT Sem.</th>
                   <th>Préstamo Sem. (100%)</th>
-                  <th>Préstamo Fijo</th>
+                  <th>Préstamo Fijo (Manual)</th>
                   <th>NETO A PAGAR</th>
                 </tr>
               </thead>
@@ -931,7 +1035,7 @@
         </div>
       </section>
 
-      <!-- 8. RECIBOS DE NÓMINA (SEMANAL Y MENSUAL BONO NO GRAVADO) -->
+      <!-- 8. RECIBOS DE NÓMINA (SIN NOMBRE DE EMPRESA + SEMANA FISCAL + DÍAS VACACIONES) -->
       <section id="tab-recibos" class="screen">
         <div class="subtabs">
           <button class="subtab-btn active" onclick="cambiarSubtabRecibos('semanal', this)">🧾 Recibo de Nómina Semanal</button>
@@ -942,7 +1046,7 @@
         <div id="subtab-rec-semanal">
           <div class="card">
             <div class="card-header">
-              <h3>Emisión de Recibo Semanal MIRZARD</h3>
+              <h3>Emisión de Recibo Semanal</h3>
               <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <select id="reciboNominaSelect" onchange="cargarEmpleadosDeNominaCerrada()">
                   <option value="">-- Selecciona Nómina Cerrada --</option>
@@ -981,7 +1085,7 @@
         </div>
       </section>
 
-      <!-- 9. CALCULADORA SALARIAL Y DE TIEMPO EXTRA MIRZARD -->
+      <!-- 9. CALCULADORA SALARIAL Y DE TIEMPO EXTRA -->
       <section id="tab-calculadora" class="screen">
         <div class="card">
           <div class="card-header">
@@ -1013,7 +1117,7 @@
               <input type="text" id="calcHoraExtra" readonly>
             </div>
             <div class="form-group">
-              <label>Descuento INFONAVIT Semanal (8 sem / 9 sem)</label>
+              <label>Descuento INFONAVIT Semanal (59 / 61 / 62 días)</label>
               <input type="text" id="calcInfonavitSem" readonly>
             </div>
             <div class="form-group">
@@ -1110,9 +1214,9 @@
                 <select id="usrRol" required>
                   <option value="SuperAdmin">Super Administrador (Backend / Total)</option>
                   <option value="Admin">Administrador (Dueño / Total + Autorizaciones)</option>
-                  <option value="RH">Recursos Humanos (Gestión General)</option>
-                  <option value="GerenteOperativo">Gerente Operativo (Bonos, Incidencias, Préstamos, Vacaciones)</option>
-                  <option value="Operativo">Operativo (Solo Préstamos y Recibos)</option>
+                  <option value="RH">Recursos Humanos (Gestión General, Sueldos requieren aprobación)</option>
+                  <option value="GerenteOperativo">Gerente (Bonos, Incidencias, Préstamos, Vacaciones y Calendario)</option>
+                  <option value="Operativo">Auxiliar (Solo Préstamos Semanales y Viajes Semanales)</option>
                 </select>
               </div>
             </div>
@@ -1140,16 +1244,17 @@
 
   <script>
     // =========================================================================
-    // CONEXIÓN DIRECTA A FIREBASE REALTIME DATABASE CON VALIDACIÓN DE ERRORES
+    // CONEXIÓN DIRECTA A FIREBASE REALTIME DATABASE
     // =========================================================================
     const FB_URL = "https://proyecto-nopal-default-rtdb.firebaseio.com";
 
     let STATE = {
       currentUser: null,
       empleados: {},
-      tiposEmpleado: ["Chofer", "Administrativo", "Gerente", "Recursos Humanos", "Almacenista"],
+      tiposEmpleado: ["Chofer Torton", "Chofer Camioneta", "Administrativo", "Gerente", "Recursos Humanos", "Almacenista"],
       configBonos: {
-        CHOFERES: { minimo: 5, modo: "EXCEDENTE", tarifa: 120, deduccion: 0, multiplicador: 1 },
+        CHOFER_TORTON: { minimo: 5, modo: "EXCEDENTE", tarifa: 120, deduccion: 0, multiplicador: 1 },
+        CHOFER_CAMIONETA: { minimo: 5, modo: "EXCEDENTE", tarifa: 120, deduccion: 0, multiplicador: 1 },
         GERENTE: { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 2 },
         ADMINISTRATIVO: { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 1 },
         RH: { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 1.5 }
@@ -1162,6 +1267,7 @@
       diasEmpresa: {},
       nominas: {},
       usuarios: {},
+      cambiosSueldo: {},
       preNominaActual: [],
       prestamoPendienteAutorizacion: null
     };
@@ -1203,9 +1309,58 @@
 
     async function fbDelete(path) {
       const res = await fetch(`${FB_URL}/${path}.json`, { method: "DELETE" });
-      if (!res.ok) {
-        throw new Error(`Error HTTP ${res.status} al eliminar ${path}`);
-      }
+      if (!res.ok) throw new Error(`Error HTTP ${res.status} al eliminar ${path}`);
+    }
+
+    // =========================================================================
+    // UTILIDADES DE SEMANA FISCAL (CORTE SÁBADO A VIERNES) Y BIMESTRE INFONAVIT
+    // =========================================================================
+    function obtenerSemanaFiscalSabadoAViernes(fechaStr) {
+      const d = fechaStr ? new Date(fechaStr + "T12:00:00") : new Date();
+      // Ajustar al viernes de cierre de esa semana (Sábado=6 -> +6 días, Domingo=0 -> +5, ..., Viernes=5 -> +0)
+      const diaSem = d.getDay();
+      const diasHastaViernes = diaSem === 6 ? 6 : (5 - diaSem);
+      const viernesPago = new Date(d);
+      viernesPago.setDate(d.getDate() + diasHastaViernes);
+
+      const sabadoInicio = new Date(viernesPago);
+      sabadoInicio.setDate(viernesPago.getDate() - 6);
+
+      const anioFiscal = viernesPago.getFullYear();
+      const inicioAnio = new Date(anioFiscal, 0, 1);
+      const diasTranscurridos = Math.floor((viernesPago - inicioAnio) / 86400000);
+      const semanaFiscal = Math.min(53, Math.floor(diasTranscurridos / 7) + 1);
+
+      const mes = viernesPago.getMonth() + 1;
+      const esBisiesto = (anioFiscal % 4 === 0 && anioFiscal % 100 !== 0) || (anioFiscal % 400 === 0);
+      let diasBimestre = 61;
+      if (mes === 1 || mes === 2) diasBimestre = esBisiesto ? 60 : 59;
+      else if (mes === 7 || mes === 8) diasBimestre = 62;
+
+      return {
+        anioFiscal,
+        semanaFiscal,
+        diasBimestre,
+        rangoTexto: `${sabadoInicio.toLocaleDateString("es-MX")} al ${viernesPago.toLocaleDateString("es-MX")}`,
+        viernesISO: viernesPago.toISOString().split("T")[0]
+      };
+    }
+
+    function sincronizarSemanaDesdeFecha(inputFechaId, inputAnioId, inputSemId) {
+      const f = document.getElementById(inputFechaId).value;
+      if (!f) return;
+      const info = obtenerSemanaFiscalSabadoAViernes(f);
+      document.getElementById(inputAnioId).value = info.anioFiscal;
+      document.getElementById(inputSemId).value = info.semanaFiscal;
+    }
+
+    function actualizarDatosSemanaFiscalNomina() {
+      const f = document.getElementById("nomFechaViernes").value;
+      if (!f) return;
+      const info = obtenerSemanaFiscalSabadoAViernes(f);
+      document.getElementById("nomAnio").value = info.anioFiscal;
+      document.getElementById("nomSemana").value = info.semanaFiscal;
+      document.getElementById("nomBimestreDias").value = String(info.diasBimestre);
     }
 
     // =========================================================================
@@ -1230,7 +1385,6 @@
 
       try {
         const usuariosDB = await fbGet("usuarios_sistema");
-
         if (!usuariosDB || typeof usuariosDB !== "object") {
           msg.style.color = "var(--danger)";
           msg.innerText = "No se encontraron usuarios registrados en la base de datos.";
@@ -1252,10 +1406,11 @@
 
         STATE.currentUser = encontrado;
         document.getElementById("loginOverlay").style.display = "none";
-        document.getElementById("badgeRolActual").innerText = encontrado.rol;
+        document.getElementById("badgeRolActual").innerText = encontrado.rol === "Operativo" ? "Auxiliar" : (encontrado.rol === "GerenteOperativo" ? "Gerente" : encontrado.rol);
         msg.innerText = "";
         btn.disabled = false;
 
+        inicializarFechasPorDefecto();
         aplicarPermisosPorRol(encontrado.rol);
         await cargarTodoDesdeFirebase();
       } catch (err) {
@@ -1263,6 +1418,27 @@
         msg.innerText = "Error de conexión con Firebase: " + err.message;
         btn.disabled = false;
       }
+    }
+
+    function inicializarFechasPorDefecto() {
+      const hoyISO = new Date().toISOString().split("T")[0];
+      const info = obtenerSemanaFiscalSabadoAViernes(hoyISO);
+      ["prestamoFecha", "incFecha", "vacFechaInicio"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = hoyISO;
+      });
+      document.getElementById("nomFechaViernes").value = info.viernesISO;
+      document.getElementById("nomAnio").value = info.anioFiscal;
+      document.getElementById("nomSemana").value = info.semanaFiscal;
+      document.getElementById("nomBimestreDias").value = String(info.diasBimestre);
+      document.getElementById("bonoAnio").value = info.anioFiscal;
+      document.getElementById("bonoSemana").value = info.semanaFiscal;
+      document.getElementById("prestamoAnio").value = info.anioFiscal;
+      document.getElementById("prestamoSemana").value = info.semanaFiscal;
+      document.getElementById("incAnio").value = info.anioFiscal;
+      document.getElementById("incSemana").value = info.semanaFiscal;
+      document.getElementById("vacAnio").value = info.anioFiscal;
+      document.getElementById("vacSemana").value = info.semanaFiscal;
     }
 
     function cerrarSesion() {
@@ -1286,6 +1462,29 @@
         }
       });
 
+      // Restricción específica para Auxiliar (Operativo): SOLO préstamos semanales y viajes semanales
+      const esAuxiliar = rol === "Operativo";
+      document.getElementById("btnSubtabBonoMensual").style.display = esAuxiliar ? "none" : "inline-block";
+      document.getElementById("btnSubtabReporteFijos").style.display = esAuxiliar ? "none" : "inline-block";
+      document.getElementById("btnSubtabReciboPrestamo").style.display = esAuxiliar ? "none" : "inline-block";
+
+      const prestTipoSel = document.getElementById("prestamoTipo");
+      if (esAuxiliar) {
+        prestTipoSel.value = "Préstamo Semanal";
+        prestTipoSel.innerHTML = `<option value="Préstamo Semanal">Préstamo Semanal (Adelanto 100% siguiente nómina)</option>`;
+        document.getElementById("tituloFormPrestamos").innerText = "Registro de Préstamos Semanales (Auxiliar)";
+      } else {
+        prestTipoSel.innerHTML = `
+          <option value="Préstamo Semanal">Préstamo Semanal (Adelanto 100% siguiente nómina)</option>
+          <option value="Préstamo Fijo">Préstamo Fijo (Descuento manual en nómina)</option>
+        `;
+        document.getElementById("tituloFormPrestamos").innerText = "Registro de Préstamo Semanal (Múltiples por día/semana) y Préstamo Fijo";
+      }
+
+      // Bandeja de aprobación de sueldos solo visible para Admin / SuperAdmin
+      const esDireccion = rol === "Admin" || rol === "SuperAdmin";
+      document.getElementById("cardAutorizacionSueldos").style.display = esDireccion ? "block" : "none";
+
       if (primerTabPermitido) cambiarTab(primerTabPermitido);
     }
 
@@ -1304,6 +1503,7 @@
         targetBtn.classList.add("active");
         document.getElementById("topbarTitle").innerText = targetBtn.innerText;
       }
+      if (tabId === "vacaciones") renderCalendarioGerente();
     }
 
     // =========================================================================
@@ -1313,7 +1513,7 @@
       const syncLabel = document.getElementById("syncLabel");
       syncLabel.innerText = "Sincronizando...";
       try {
-        const [emps, tipos, cfgBonos, bonos, bonosMens, prest, incid, vacMovs, diasEmp, nominas, usrs] = await Promise.all([
+        const [emps, tipos, cfgBonos, bonos, bonosMens, prest, incid, vacMovs, diasEmp, nominas, usrs, cambiosSueldo] = await Promise.all([
           fbGet("empleados"),
           fbGet("tipos_empleado"),
           fbGet("config_bonos"),
@@ -1324,12 +1524,25 @@
           fbGet("vacaciones_movimientos"),
           fbGet("dias_empresa"),
           fbGet("nominas_historicas"),
-          fbGet("usuarios_sistema")
+          fbGet("usuarios_sistema"),
+          fbGet("cambios_sueldo_pendientes")
         ]);
 
         STATE.empleados = emps || {};
-        if (tipos && Array.isArray(tipos)) STATE.tiposEmpleado = tipos;
-        if (cfgBonos) STATE.configBonos = cfgBonos;
+        if (tipos && Array.isArray(tipos)) {
+          // Asegurar que existan Chofer Torton y Chofer Camioneta
+          const baseChoferes = ["Chofer Torton", "Chofer Camioneta"];
+          STATE.tiposEmpleado = Array.from(new Set([...baseChoferes, ...tipos]));
+        }
+        if (cfgBonos) {
+          STATE.configBonos = {
+            CHOFER_TORTON: cfgBonos.CHOFER_TORTON || cfgBonos.CHOFERES || { minimo: 5, modo: "EXCEDENTE", tarifa: 120, deduccion: 0, multiplicador: 1 },
+            CHOFER_CAMIONETA: cfgBonos.CHOFER_CAMIONETA || cfgBonos.CHOFERES || { minimo: 5, modo: "EXCEDENTE", tarifa: 120, deduccion: 0, multiplicador: 1 },
+            GERENTE: cfgBonos.GERENTE || { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 2 },
+            ADMINISTRATIVO: cfgBonos.ADMINISTRATIVO || { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 1 },
+            RH: cfgBonos.RH || { minimo: 4, modo: "TOTAL", tarifa: 50, deduccion: 100, multiplicador: 1.5 }
+          };
+        }
         STATE.bonos = bonos || {};
         STATE.bonosMensuales = bonosMens || {};
         STATE.prestamos = prest || {};
@@ -1338,6 +1551,7 @@
         STATE.diasEmpresa = diasEmp || {};
         STATE.nominas = nominas || {};
         STATE.usuarios = usrs || {};
+        STATE.cambiosSueldo = cambiosSueldo || {};
 
         syncLabel.innerText = "Sincronizado con Firebase";
         renderAll();
@@ -1356,17 +1570,19 @@
       renderReportePrestamosFijos();
       renderTablaIncidencias();
       renderTablaBalanceVacaciones();
+      renderCalendarioGerente();
       renderConfigBonos();
       renderDiasEmpresa();
       renderUsuariosTabla();
       renderHistorialNominas();
       renderSelectCortesMensuales();
+      renderCambiosSueldoPendientes();
       actualizarDashboardKPIs();
       ejecutarCalculadora();
     }
 
     // =========================================================================
-    // MÓDULO 1: EMPLEADOS (SUELDO SEMANAL / 7, LÍMITES Y VACACIONES CON .5)
+    // MÓDULO 1: EMPLEADOS Y AUTORIZACIÓN DE CAMBIO DE SUELDO (RH -> DUEÑO)
     // =========================================================================
     function recalcularSalarioDiarioAlta() {
       const semanal = parseFloat(document.getElementById("empSueldoSemanal").value) || 0;
@@ -1402,7 +1618,7 @@
         .filter(v => v.empKey === empKey && Number(v.anio) === anioActual && (v.tipo === "Goce de Vacaciones" || v.tipo === "Pago de Vacaciones"))
         .reduce((acc, v) => acc + Number(v.dias || 0), 0);
 
-      const diasTomados = Number(emp.vacTomadas || 0) + movsAnio;
+      const diasTomados = Number((Number(emp.vacTomadas || 0) + movsAnio).toFixed(2));
       const disponible = Number((diasLey - diasNoOficiales - diasTomados).toFixed(2));
 
       return { anios, diasLey, diasNoOficiales, diasTomados, disponible };
@@ -1427,9 +1643,31 @@
 
     async function guardarEmpleado(e) {
       e.preventDefault();
-      const key = document.getElementById("empEditKey").value || `emp_${document.getElementById("empNumero").value}`;
-      const semanal = parseFloat(document.getElementById("empSueldoSemanal").value) || 0;
-      const diario = semanal / 7;
+      const editKey = document.getElementById("empEditKey").value;
+      const key = editKey || `emp_${document.getElementById("empNumero").value}`;
+      const semanalNuevo = Number((parseFloat(document.getElementById("empSueldoSemanal").value) || 0).toFixed(2));
+      const empExistente = STATE.empleados[key];
+
+      let sueldoAplicar = semanalNuevo;
+      let avisoSueldoPendiente = false;
+
+      // Si es RH y está cambiando el sueldo de un empleado existente, se manda a aprobación del Dueño
+      if (empExistente && STATE.currentUser?.rol === "RH" && Number(empExistente.sueldoSemanal) !== semanalNuevo) {
+        sueldoAplicar = Number(empExistente.sueldoSemanal);
+        avisoSueldoPendiente = true;
+        await fbPost("cambios_sueldo_pendientes", {
+          empKey: key,
+          numeroEmpleado: empExistente.numero,
+          nombreEmpleado: empExistente.nombre,
+          sueldoAnterior: sueldoAplicar,
+          sueldoPropuesto: semanalNuevo,
+          solicitadoPor: STATE.currentUser.nombre,
+          fecha: new Date().toLocaleDateString("es-MX"),
+          estatus: "Pendiente"
+        });
+      }
+
+      const diario = sueldoAplicar / 7;
 
       const data = {
         numero: document.getElementById("empNumero").value.trim(),
@@ -1446,7 +1684,7 @@
         jefe: document.getElementById("empJefe").value.trim(),
         tipo: document.getElementById("empTipo").value,
         esquemaBono: document.getElementById("empEsquemaBono").value,
-        sueldoSemanal: Number(semanal.toFixed(2)),
+        sueldoSemanal: sueldoAplicar,
         salarioDiario: Number(diario.toFixed(4)),
         limiteSemanal: parseFloat(document.getElementById("empLimiteSemanal").value) || 0,
         limiteFijo: parseFloat(document.getElementById("empLimiteFijo").value) || 0,
@@ -1458,7 +1696,56 @@
       await fbPut(`empleados/${key}`, data);
       limpiarFormEmpleado();
       await cargarTodoDesdeFirebase();
-      alert("Empleado guardado correctamente en MIRZARD.");
+
+      if (avisoSueldoPendiente) {
+        alert("Datos guardados. El cambio de sueldo se envió a autorización del Dueño (Admin); mientras tanto sigue vigente el sueldo anterior.");
+      } else {
+        alert("Empleado guardado correctamente en ARGUE.");
+      }
+    }
+
+    function renderCambiosSueldoPendientes() {
+      const tbody = document.getElementById("tablaCambiosSueldoBody");
+      const pendientes = Object.entries(STATE.cambiosSueldo).filter(([k, c]) => c.estatus === "Pendiente");
+      document.getElementById("kpiSueldosPendientes").innerText = pendientes.length;
+
+      if (pendientes.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No hay cambios de sueldo pendientes de autorización.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = pendientes.map(([k, c]) => `
+        <tr>
+          <td>${c.fecha}</td>
+          <td>${c.numeroEmpleado}</td>
+          <td><strong>${c.nombreEmpleado}</strong></td>
+          <td>${c.solicitadoPor}</td>
+          <td>$${Number(c.sueldoAnterior).toFixed(2)}</td>
+          <td style="color:var(--primary); font-weight:700;">$${Number(c.sueldoPropuesto).toFixed(2)}</td>
+          <td>
+            <button class="btn btn-success btn-sm" onclick="resolverCambioSueldo('${k}', true)">✅ Aprobar</button>
+            <button class="btn btn-danger btn-sm" onclick="resolverCambioSueldo('${k}', false)">❌ Rechazar</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function resolverCambioSueldo(cambioKey, aprobar) {
+      const cambio = STATE.cambiosSueldo[cambioKey];
+      if (!cambio) return;
+
+      if (aprobar && STATE.empleados[cambio.empKey]) {
+        const emp = STATE.empleados[cambio.empKey];
+        emp.sueldoSemanal = Number(cambio.sueldoPropuesto);
+        emp.salarioDiario = Number((emp.sueldoSemanal / 7).toFixed(4));
+        await fbPut(`empleados/${cambio.empKey}`, emp);
+      }
+
+      cambio.estatus = aprobar ? "Aprobado" : "Rechazado";
+      cambio.resueltoPor = STATE.currentUser?.nombre || "Admin";
+      await fbPut(`cambios_sueldo_pendientes/${cambioKey}`, cambio);
+      await cargarTodoDesdeFirebase();
+      alert(aprobar ? "Nuevo sueldo aprobado y aplicado al empleado." : "Solicitud de cambio de sueldo rechazada.");
     }
 
     function editarEmpleado(key) {
@@ -1478,13 +1765,13 @@
       document.getElementById("empPuesto").value = emp.puesto;
       document.getElementById("empJefe").value = emp.jefe;
       document.getElementById("empTipo").value = emp.tipo;
-      document.getElementById("empEsquemaBono").value = emp.esquemaBono;
+      document.getElementById("empEsquemaBono").value = emp.esquemaBono === "CHOFERES" ? "CHOFER_TORTON" : emp.esquemaBono;
       document.getElementById("empSueldoSemanal").value = emp.sueldoSemanal || 0;
       document.getElementById("empLimiteSemanal").value = emp.limiteSemanal ?? 1500;
       document.getElementById("empLimiteFijo").value = emp.limiteFijo ?? 5000;
       document.getElementById("empBonoMensual").value = emp.bonoMensual ?? 0;
       document.getElementById("empVacTomadas").value = emp.vacTomadas ?? 0;
-      document.getElementById("empInfonavitBimestral").value = emp.infonavitBimestral ?? (emp.infonavitFijo ? emp.infonavitFijo * 8 : 0);
+      document.getElementById("empInfonavitBimestral").value = emp.infonavitBimestral ?? 0;
       recalcularSalarioDiarioAlta();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1536,7 +1823,7 @@
     }
 
     // =========================================================================
-    // MÓDULO 2: BONOS SEMANALES Y BONO MENSUAL FIJO
+    // MÓDULO 2: BONOS SEMANALES (CON SUMA TOTAL POR CORTE) Y BONO MENSUAL
     // =========================================================================
     function cambiarSubtabBonos(sub, btn) {
       document.getElementById("subtab-bono-semanal").style.display = sub === "semanal" ? "block" : "none";
@@ -1547,8 +1834,9 @@
 
     function calcularMontoBono(esquemaKey, viajes) {
       const v = Number(viajes) || 0;
-      const regla = STATE.configBonos[esquemaKey];
-      if (!regla || esquemaKey === "NINGUNO" || v <= Number(regla.minimo)) return 0;
+      const keyNormalizado = esquemaKey === "CHOFERES" ? "CHOFER_TORTON" : esquemaKey;
+      const regla = STATE.configBonos[keyNormalizado];
+      if (!regla || keyNormalizado === "NINGUNO" || v <= Number(regla.minimo)) return 0;
 
       if (regla.modo === "EXCEDENTE") {
         return ((v - Number(regla.minimo)) * Number(regla.tarifa) - Number(regla.deduccion)) * Number(regla.multiplicador);
@@ -1595,27 +1883,59 @@
       document.getElementById("bonoViajes").value = "";
       actualizarPreviewBono();
       await cargarTodoDesdeFirebase();
-      alert(`Bono semanal registrado por $${monto.toFixed(2)} MXN`);
+      alert(`Viajes y bono semanal registrados por $${monto.toFixed(2)} MXN`);
+    }
+
+    function limpiarFiltroBonos() {
+      document.getElementById("filtroBonoAnio").value = "";
+      document.getElementById("filtroBonoSemana").value = "";
+      renderTablaBonos();
     }
 
     function renderTablaBonos() {
       const tbody = document.getElementById("tablaBonosBody");
-      const list = Object.entries(STATE.bonos).reverse();
-      tbody.innerHTML = list.map(([key, b]) => `
+      const tfoot = document.getElementById("tfootBonosBody");
+      const fAnio = document.getElementById("filtroBonoAnio").value;
+      const fSem = document.getElementById("filtroBonoSemana").value;
+
+      const list = Object.entries(STATE.bonos).reverse().filter(([k, b]) => {
+        if (fAnio && Number(b.anio) !== Number(fAnio)) return false;
+        if (fSem && Number(b.semana) !== Number(fSem)) return false;
+        return true;
+      });
+
+      let sumaViajes = 0;
+      let sumaBonos = 0;
+
+      tbody.innerHTML = list.map(([key, b]) => {
+        sumaViajes += Number(b.viajes || 0);
+        sumaBonos += Number(b.montoCalculado || 0);
+        return `
+          <tr>
+            <td>${b.anio} - Sem. Fiscal <strong>${b.semana}</strong></td>
+            <td>${b.numeroEmpleado}</td>
+            <td>${b.nombreEmpleado}</td>
+            <td><span class="badge badge-info">${b.categoria}</span></td>
+            <td>${b.viajes}</td>
+            <td style="color:var(--success); font-weight:700;">$${Number(b.montoCalculado).toFixed(2)}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('historial_bonos','${key}')">X</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      tfoot.innerHTML = `
         <tr>
-          <td>${b.anio} - Sem <strong>${b.semana}</strong></td>
-          <td>${b.numeroEmpleado}</td>
-          <td>${b.nombreEmpleado}</td>
-          <td><span class="badge badge-info">${b.categoria}</span></td>
-          <td>${b.viajes}</td>
-          <td style="color:var(--success); font-weight:700;">$${Number(b.montoCalculado).toFixed(2)}</td>
-          <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('historial_bonos','${key}')">X</button></td>
+          <td colspan="4">TOTAL DE BONOS DEL CORTE / FILTRO (${list.length} registros)</td>
+          <td>${sumaViajes} viajes</td>
+          <td>$${sumaBonos.toLocaleString("es-MX", {minimumFractionDigits:2})} MXN</td>
+          <td></td>
         </tr>
-      `).join("");
+      `;
     }
 
     function renderTablaBonoMensual() {
       const tbody = document.getElementById("tablaBonoMensualBody");
+      const tfoot = document.getElementById("tfootBonoMensualBody");
       const activos = Object.entries(STATE.empleados).filter(([k, e]) => e.estado === "Alta");
       const puedeEditar = ["SuperAdmin", "Admin"].includes(STATE.currentUser?.rol);
 
@@ -1626,10 +1946,25 @@
           <td>${e.puesto}</td>
           <td>$${Number(e.bonoMensual || 0).toFixed(2)}</td>
           <td>
-            <input type="number" step="0.01" class="editable-cell" id="bm_val_${k}" value="${Number(e.bonoMensual || 0)}" ${puedeEditar ? "" : "readonly"}>
+            <input type="number" step="0.01" class="editable-cell bono-mensual-inp" id="bm_val_${k}" value="${Number(e.bonoMensual || 0)}" ${puedeEditar ? "" : "readonly"} oninput="recalcularSumaBonoMensual()">
           </td>
         </tr>
       `).join("");
+
+      recalcularSumaBonoMensual();
+    }
+
+    function recalcularSumaBonoMensual() {
+      let total = 0;
+      document.querySelectorAll(".bono-mensual-inp").forEach(inp => {
+        total += parseFloat(inp.value) || 0;
+      });
+      document.getElementById("tfootBonoMensualBody").innerHTML = `
+        <tr>
+          <td colspan="4">SUMA TOTAL DEL CORTE MENSUAL</td>
+          <td>$${total.toLocaleString("es-MX", {minimumFractionDigits:2})} MXN</td>
+        </tr>
+      `;
     }
 
     async function guardarCorteBonoMensual() {
@@ -1659,7 +1994,7 @@
     }
 
     // =========================================================================
-    // MÓDULO 3: PRÉSTAMOS DIARIOS MÚLTIPLES, ACUMULADO Y DESGLOSE CON FECHAS
+    // MÓDULO 3: PRÉSTAMOS CON FILTROS Y SALDO DEUDOR MANUAL EN FIJOS
     // =========================================================================
     function cambiarSubtabPrestamos(sub, btn) {
       document.getElementById("subtab-prest-registro").style.display = sub === "registro" ? "block" : "none";
@@ -1695,7 +2030,7 @@
       const limite = tipo === "Préstamo Semanal" ? Number(emp.limiteSemanal || 0) : Number(emp.limiteFijo || 0);
       const acumulado = obtenerAcumuladoPrestamosActivos(empKey, tipo, semana, anio);
       const disponible = Math.max(0, limite - acumulado);
-      document.getElementById("prestamoLimiteInfo").value = `Límite: $${limite} | Acum: $${acumulado} | Disp: $${disponible}`;
+      document.getElementById("prestamoLimiteInfo").value = `Límite: $${limite} | Deuda Act: $${acumulado} | Disp: $${disponible}`;
     }
 
     function ajustarCamposPrestamo() {
@@ -1754,7 +2089,7 @@
       if (nuevoAcumulado > limite) {
         STATE.prestamoPendienteAutorizacion = payload;
         document.getElementById("authAdminDetalle").innerText =
-          `El empleado ${emp.nombre} tiene un límite de $${limite.toFixed(2)} para ${tipo}. Con sus solicitudes previas ($${acumuladoPrevio.toFixed(2)}) + este monto ($${total.toFixed(2)}), alcanza $${nuevoAcumulado.toFixed(2)}.`;
+          `El empleado ${emp.nombre} tiene un límite de $${limite.toFixed(2)} para ${tipo}. Con su saldo actual ($${acumuladoPrevio.toFixed(2)}) + este monto ($${total.toFixed(2)}), alcanza $${nuevoAcumulado.toFixed(2)}.`;
         document.getElementById("authAdminPass").value = "";
         document.getElementById("modalAuthAdmin").style.display = "flex";
         return;
@@ -1794,11 +2129,16 @@
       document.getElementById("prestamoDescuentoSem").value = "";
       await cargarTodoDesdeFirebase();
 
-      generarVistaReciboPrestamo(payload);
-      const btnRec = document.querySelectorAll("#tab-prestamos .subtab-btn")[2];
-      cambiarSubtabPrestamos("reciboPrestamo", btnRec);
+      if (STATE.currentUser?.rol !== "Operativo") {
+        generarVistaReciboPrestamo(payload);
+        const btnRec = document.querySelectorAll("#tab-prestamos .subtab-btn")[2];
+        cambiarSubtabPrestamos("reciboPrestamo", btnRec);
+      } else {
+        alert("Préstamo semanal registrado correctamente.");
+      }
     }
 
+    // RECIBO SIN NOMBRE DE EMPRESA NI LEYENDA
     function generarVistaReciboPrestamo(p) {
       const emp = STATE.empleados[p.empKey] || {};
       const limiteSem = Number(emp.limiteSemanal || 0);
@@ -1816,10 +2156,9 @@
       const filasDesglose = movimientosActivos.map(h => `
         <tr>
           <td>${h.fecha}</td>
-          <td>Sem ${h.semana || "-"}</td>
-          <td>${h.tipo} ${h.autorizadoExcepcion ? "(Aut. Admin)" : ""}</td>
+          <td>Sem. Fiscal ${h.semana || "-"}</td>
+          <td>${h.tipo} ${h.autorizadoExcepcion ? "(Aut. Dirección)" : ""}</td>
           <td style="text-align:right;">$${Number(h.montoTotal).toFixed(2)}</td>
-          <td style="text-align:right;">$${Number(h.descuentoSemanal).toFixed(2)}</td>
           <td style="text-align:right;"><strong>$${Number(h.saldoPendiente).toFixed(2)}</strong></td>
         </tr>
       `).join("");
@@ -1827,12 +2166,11 @@
       document.getElementById("reciboPrestamoPaper").innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.3rem;">MIRZARD</h2>
-            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">COMPROBANTE DE PRÉSTAMOS Y DESGLOSE ACUMULADO</p>
+            <h2 style="margin:0; font-size:1.15rem;">COMPROBANTE DE PRÉSTAMOS Y SALDO DEUDOR</h2>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
             <strong>Fecha Emisión:</strong> ${p.fecha}<br>
-            <strong>Semana Nómina:</strong> ${p.semana} / ${p.anio}
+            <strong>Semana Fiscal:</strong> ${p.semana} / ${p.anio}
           </div>
         </div>
 
@@ -1848,42 +2186,36 @@
           </div>
         </div>
 
-        <h4 style="margin-bottom:6px; font-size:0.86rem;">Desglose de Préstamos Solicitados por Fecha:</h4>
         <table class="recibo-table">
           <thead>
             <tr>
               <th>Fecha Solicitud</th>
-              <th>Semana</th>
+              <th>Semana Fiscal</th>
               <th>Tipo de Préstamo</th>
               <th style="text-align:right;">Monto Solicitado</th>
-              <th style="text-align:right;">Desc. Semanal</th>
-              <th style="text-align:right;">Saldo Pendiente</th>
+              <th style="text-align:right;">Saldo Deudor</th>
             </tr>
           </thead>
           <tbody>
             ${filasDesglose}
             <tr>
-              <td colspan="5"><strong>Acumulado Préstamo Semanal (Descuento 100% en próxima nómina)</strong></td>
+              <td colspan="4"><strong>Acumulado Préstamo Semanal (Descuento 100% en nómina)</strong></td>
               <td style="text-align:right;"><strong>$${totalSemanalAcum.toFixed(2)}</strong></td>
             </tr>
             <tr>
-              <td colspan="5"><strong>Acumulado Préstamo Fijo (Plazos semanales)</strong></td>
+              <td colspan="4"><strong>Saldo Deudor Préstamo Fijo (Abonos manuales en nómina)</strong></td>
               <td style="text-align:right;"><strong>$${totalFijoAcum.toFixed(2)}</strong></td>
             </tr>
             <tr style="background:#e2e8f0; font-weight:700;">
-              <td colspan="5">GRAN TOTAL ACUMULADO DE PRÉSTAMOS ACTIVOS</td>
+              <td colspan="4">SALDO DEUDOR TOTAL ACUMULADO</td>
               <td style="text-align:right;">$${granTotalAcumulado.toFixed(2)} MXN</td>
             </tr>
           </tbody>
         </table>
 
-        <p style="font-size:0.75rem; color:#475569; margin-top:10px;">
-          El trabajador reconoce haber recibido de <strong>MIRZARD</strong> los importes desglosados en las fechas señaladas y autoriza su descuento vía nómina semanal conforme a las condiciones pactadas.
-        </p>
-
         <div class="recibo-footer">
           <div class="firma-line">Firma del Empleado</div>
-          <div class="firma-line">Autorización MIRZARD</div>
+          <div class="firma-line">Firma de Autorización</div>
         </div>
       `;
     }
@@ -1898,22 +2230,36 @@
 
     function renderTablaPrestamos() {
       const tbody = document.getElementById("tablaPrestamosBody");
-      const list = Object.entries(STATE.prestamos).reverse();
+      const esAuxiliar = STATE.currentUser?.rol === "Operativo";
+      const txtFiltro = (document.getElementById("filtroPrestamoTexto").value || "").toLowerCase();
+      const tipoFiltro = document.getElementById("filtroPrestamoTipo").value;
+      const estFiltro = document.getElementById("filtroPrestamoEstatus").value;
+      const semFiltro = document.getElementById("filtroPrestamoSemana").value;
+
+      const list = Object.entries(STATE.prestamos).reverse().filter(([k, p]) => {
+        if (esAuxiliar && p.tipo !== "Préstamo Semanal") return false;
+        if (txtFiltro && !String(p.nombreEmpleado).toLowerCase().includes(txtFiltro) && !String(p.numeroEmpleado).includes(txtFiltro)) return false;
+        if (tipoFiltro && p.tipo !== tipoFiltro) return false;
+        if (estFiltro && p.estatus !== estFiltro) return false;
+        if (semFiltro && Number(p.semana) !== Number(semFiltro)) return false;
+        return true;
+      });
+
       tbody.innerHTML = list.map(([key, p]) => {
         const badgeCls = p.estatus === "Activo" ? "badge-warn" : "badge-alta";
         return `
           <tr>
             <td>${p.fecha}</td>
-            <td>S${p.semana || "-"}</td>
+            <td>SF ${p.semana || "-"}</td>
             <td>${p.numeroEmpleado}</td>
             <td>${p.nombreEmpleado}</td>
             <td>${p.tipo}</td>
             <td>$${Number(p.montoTotal).toFixed(2)}</td>
-            <td><strong>$${Number(p.descuentoSemanal).toFixed(2)}</strong></td>
-            <td>$${Number(p.saldoPendiente).toFixed(2)}</td>
+            <td>$${Number(p.descuentoSemanal || 0).toFixed(2)}</td>
+            <td><strong style="color:var(--primary);">$${Number(p.saldoPendiente).toFixed(2)}</strong></td>
             <td><span class="badge ${badgeCls}">${p.estatus}</span></td>
             <td>
-              <button class="btn btn-outline btn-sm" onclick="verReciboPrestamoPorKey('${key}')">🖨️ Recibo</button>
+              ${!esAuxiliar ? `<button class="btn btn-outline btn-sm" onclick="verReciboPrestamoPorKey('${key}')">🖨️ Recibo</button>` : ""}
               <button class="btn btn-danger btn-sm" onclick="eliminarRegistro('prestamos','${key}')">X</button>
             </td>
           </tr>
@@ -1963,9 +2309,9 @@
     }
 
     // =========================================================================
-    // MÓDULO 4: INCIDENCIAS Y HORAS EXTRAS (46 HRS/SEM PARA TODOS)
+    // MÓDULO 4: INCIDENCIAS Y HORAS EXTRAS (46 HRS/SEM)
     // =========================================================================
-    function calcularPagoHorasExtrasMirzard(emp, horas) {
+    function calcularPagoHorasExtras(emp, horas) {
       const h = Number(horas) || 0;
       if (!emp || h <= 0) return 0;
       const valorHoraNormal = Number(emp.sueldoSemanal) / 46;
@@ -1992,7 +2338,7 @@
       const diario = Number(emp.sueldoSemanal) / 7;
 
       if (tipo === "Horas Extras") {
-        const pagoHE = calcularPagoHorasExtrasMirzard(emp, cant);
+        const pagoHE = calcularPagoHorasExtras(emp, cant);
         document.getElementById("incPreviewMonto").value = `+$${pagoHE.toFixed(2)} (9 Dobles / +9 Triples)`;
       } else if (tipo === "Falta Injustificada" || tipo === "Incapacidad" || tipo === "Dia Sin Goce") {
         const desc = Number((diario * cant).toFixed(2));
@@ -2006,7 +2352,7 @@
       document.getElementById("incTipo").value = "Sin Registro Checador";
       actualizarPreviewIncidencia();
       document.getElementById("incMotivo").focus();
-      alert("Selecciona el empleado, la semana y escribe la causa por la cual no existe registro en el checador.");
+      alert("Selecciona el empleado, la fecha y escribe la causa por la cual no existe registro en el checador.");
     }
 
     async function registrarIncidencia(e) {
@@ -2015,13 +2361,14 @@
       const emp = STATE.empleados[empKey];
       const tipo = document.getElementById("incTipo").value;
       const cantidad = Number(document.getElementById("incDias").value);
+      const fecha = document.getElementById("incFecha").value;
       const diario = Number(emp.sueldoSemanal) / 7;
 
       let descuento = 0;
       let pagoHorasExtras = 0;
 
       if (tipo === "Horas Extras") {
-        pagoHorasExtras = calcularPagoHorasExtrasMirzard(emp, cantidad);
+        pagoHorasExtras = calcularPagoHorasExtras(emp, cantidad);
       } else if (tipo === "Falta Injustificada" || tipo === "Incapacidad" || tipo === "Dia Sin Goce") {
         descuento = Number((diario * cantidad).toFixed(2));
       }
@@ -2030,6 +2377,7 @@
         empKey,
         numeroEmpleado: emp.numero,
         nombreEmpleado: emp.nombre,
+        fecha,
         anio: Number(document.getElementById("incAnio").value),
         semana: Number(document.getElementById("incSemana").value),
         tipo,
@@ -2040,6 +2388,7 @@
       });
 
       e.target.reset();
+      inicializarFechasPorDefecto();
       await cargarTodoDesdeFirebase();
       alert("Incidencia / Tiempo extra registrado.");
     }
@@ -2054,7 +2403,7 @@
 
         return `
           <tr>
-            <td>${inc.anio} - Sem ${inc.semana}</td>
+            <td>${inc.fecha || "-"} <br><small style="color:var(--text-muted)">${inc.anio} - SF ${inc.semana}</small></td>
             <td>${inc.numeroEmpleado}</td>
             <td>${inc.nombreEmpleado}</td>
             <td><strong>${inc.tipo}</strong></td>
@@ -2068,8 +2417,16 @@
     }
 
     // =========================================================================
-    // MÓDULO 5: CONTROL DE VACACIONES (MEDIOS DÍAS .5 Y PRIMA SEPARADA)
+    // MÓDULO 5: CONTROL DE VACACIONES Y CALENDARIO DE GERENTE
     // =========================================================================
+    function cambiarSubtabVacaciones(sub, btn) {
+      document.getElementById("subtab-vac-gestion").style.display = sub === "gestion" ? "block" : "none";
+      document.getElementById("subtab-vac-calendario").style.display = sub === "calendario" ? "block" : "none";
+      btn.parentElement.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (sub === "calendario") renderCalendarioGerente();
+    }
+
     function actualizarBalanceVacacionesPreview() {
       const empKey = document.getElementById("vacEmpSelect").value;
       if (!empKey || !STATE.empleados[empKey]) {
@@ -2085,6 +2442,7 @@
       const empKey = document.getElementById("vacEmpSelect").value;
       const emp = STATE.empleados[empKey];
       const tipo = document.getElementById("vacTipoMovimiento").value;
+      const fechaInicio = document.getElementById("vacFechaInicio").value;
       const anio = Number(document.getElementById("vacAnio").value);
       const semana = Number(document.getElementById("vacSemana").value);
       const dias = parseFloat(document.getElementById("vacDiasSolicitados").value) || 0;
@@ -2104,6 +2462,7 @@
         ingreso: emp.ingreso,
         salarioDiario: Number(diario.toFixed(2)),
         tipo,
+        fechaInicio,
         anio,
         semana,
         dias,
@@ -2119,6 +2478,7 @@
       alert("Movimiento vacacional registrado y recibo generado.");
     }
 
+    // RECIBO VACACIONAL LIMPIO SIN NOMBRE DE EMPRESA
     function generarReciboVacaciones(empKey, movOpcional = null) {
       const emp = STATE.empleados[empKey];
       if (!emp) return;
@@ -2139,8 +2499,8 @@
       document.getElementById("reciboVacacionesPaper").innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.3rem;">MIRZARD</h2>
-            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">COMPROBANTE OFICIAL DE CONTROL VACACIONAL (${m.tipo.toUpperCase()})</p>
+            <h2 style="margin:0; font-size:1.15rem;">COMPROBANTE DE CONTROL VACACIONAL</h2>
+            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">${m.tipo.toUpperCase()}</p>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
             <strong>Ejercicio:</strong> ${m.anio}<br>
@@ -2174,15 +2534,15 @@
               <td style="text-align:right;">${bal.diasLey} días</td>
             </tr>
             <tr>
-              <td>(-) Días No Oficiales Otorgados por MIRZARD en el Año</td>
+              <td>(-) Días No Oficiales Otorgados en el Año</td>
               <td style="text-align:right;">-${bal.diasNoOficiales} días</td>
             </tr>
             <tr>
-              <td>(-) Días Disfrutados / Liquidados Acumulados (Incluye medios días .5)</td>
+              <td>(-) Días Tomados / Liquidados Acumulados</td>
               <td style="text-align:right;">-${bal.diasTomados} días</td>
             </tr>
             <tr style="background:#e2e8f0; font-weight:700;">
-              <td>SALDO DE VACACIONES DISPONIBLES ACTUAL</td>
+              <td>SALDO DE VACACIONES DISPONIBLES RESTANTE</td>
               <td style="text-align:right;">${bal.disponible} días</td>
             </tr>
             ${m.dias > 0 ? `
@@ -2202,7 +2562,7 @@
 
         <div class="recibo-footer">
           <div class="firma-line">Firma del Trabajador</div>
-          <div class="firma-line">Autorización MIRZARD</div>
+          <div class="firma-line">Firma de Autorización</div>
         </div>
       `;
     }
@@ -2228,14 +2588,82 @@
       }).join("");
     }
 
+    function renderCalendarioGerente() {
+      const container = document.getElementById("calendarioGerenteContainer");
+      const mesVal = document.getElementById("calMesSelector").value || "2026-12";
+      const [anioStr, mesStr] = mesVal.split("-");
+      const anio = Number(anioStr);
+      const mes = Number(mesStr) - 1;
+
+      const primerDia = new Date(anio, mes, 1);
+      const ultimoDia = new Date(anio, mes + 1, 0);
+      const diasEnMes = ultimoDia.getDate();
+      // Empezar columna en Sábado (6) para alinear con semana Sábado-Viernes
+      const offsetSabado = (primerDia.getDay() + 1) % 7;
+
+      const eventosPorDia = {};
+      for (let d = 1; d <= diasEnMes; d++) eventosPorDia[d] = [];
+
+      // Mapear vacaciones programadas
+      Object.values(STATE.vacacionesMovs).forEach(v => {
+        if (!v.fechaInicio || v.tipo === "Revision Anual") return;
+        const inicio = new Date(v.fechaInicio + "T12:00:00");
+        const diasDuracion = Math.max(1, Math.ceil(Number(v.dias || 1)));
+        for (let i = 0; i < diasDuracion; i++) {
+          const cur = new Date(inicio);
+          cur.setDate(inicio.getDate() + i);
+          if (cur.getFullYear() === anio && cur.getMonth() === mes) {
+            eventosPorDia[cur.getDate()].push({
+              tipo: "vac",
+              texto: `🌴 #${v.numeroEmpleado} ${v.nombreEmpleado.split(" ")[0]} (${v.dias}d)`
+            });
+          }
+        }
+      });
+
+      // Mapear faltas / incapacidades / ausencias checador
+      Object.values(STATE.incidencias).forEach(inc => {
+        if (!inc.fecha || inc.tipo === "Horas Extras" || inc.tipo === "Retardo") return;
+        const f = new Date(inc.fecha + "T12:00:00");
+        if (f.getFullYear() === anio && f.getMonth() === mes) {
+          eventosPorDia[f.getDate()].push({
+            tipo: "falta",
+            texto: `⚠️ #${inc.numeroEmpleado} ${inc.nombreEmpleado.split(" ")[0]} (${inc.tipo})`
+          });
+        }
+      });
+
+      const headers = ["Sábado", "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+        .map(h => `<div class="cal-day-header">${h}</div>`).join("");
+
+      let celdas = "";
+      for (let e = 0; e < offsetSabado; e++) {
+        celdas += `<div class="cal-cell empty"></div>`;
+      }
+      for (let d = 1; d <= diasEnMes; d++) {
+        const evs = eventosPorDia[d].map(ev =>
+          `<div class="${ev.tipo === "vac" ? "cal-ev-vac" : "cal-ev-falta"}">${ev.texto}</div>`
+        ).join("");
+        celdas += `
+          <div class="cal-cell">
+            <div class="cal-num">${d}</div>
+            ${evs}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `<div class="cal-grid">${headers}${celdas}</div>`;
+    }
+
     // =========================================================================
-    // MÓDULO 6: CÁLCULO DE NÓMINA SEMANAL (INFONAVIT BIMESTRAL Y 5TA SEMANA)
+    // MÓDULO 6: CÁLCULO DE NÓMINA SEMANAL (SÁBADO A VIERNES + INFONAVIT SUA + PRÉSTAMO FIJO MANUAL)
     // =========================================================================
     function generarPreNomina() {
       const anio = Number(document.getElementById("nomAnio").value);
       const semana = Number(document.getElementById("nomSemana").value);
-      const semanasBimestre = Number(document.getElementById("nomSemanasBimestre").value) || 8;
-      const esQuintaSemana = document.getElementById("nomQuintaSemana").checked;
+      const diasBimestre = Number(document.getElementById("nomBimestreDias").value) || 61;
+      const fechaViernes = document.getElementById("nomFechaViernes").value;
+      const infoFiscal = obtenerSemanaFiscalSabadoAViernes(fechaViernes);
 
       const activos = Object.entries(STATE.empleados).filter(([k, e]) => e.estado === "Alta" || e.estado === "Incapacidad");
 
@@ -2252,10 +2680,17 @@
         const vacs = Object.values(STATE.vacacionesMovs)
           .filter(v => v.empKey === empKey && Number(v.anio) === anio && Number(v.semana) === semana);
         const primaVac = vacs.reduce((acc, v) => acc + Number(v.pagoVacaciones || 0) + Number(v.primaVacacional || 0), 0);
+        const diasVacSemana = vacs
+          .filter(v => v.tipo === "Goce de Vacaciones" || v.tipo === "Pago de Vacaciones")
+          .reduce((acc, v) => acc + Number(v.dias || 0), 0);
 
+        const balVac = calcularBalanceVacacionesEmpleado(empKey, emp);
+
+        // Fórmula oficial SUA INFONAVIT: (Cuota Bimestral / Días del Bimestre) * 7 días (Sábado a Viernes)
         const cuotaBimestral = Number(emp.infonavitBimestral || 0);
-        const infonavit = esQuintaSemana ? 0 : Number((cuotaBimestral / semanasBimestre).toFixed(2));
+        const infonavit = cuotaBimestral > 0 ? Number(((cuotaBimestral / diasBimestre) * 7).toFixed(2)) : 0;
 
+        // Préstamos: Semanal (100% automático) vs Fijo (Manual, arranca en $0.00 mostrando saldo deudor)
         const prestamosActivos = Object.values(STATE.prestamos)
           .filter(p => p.empKey === empKey && p.estatus === "Activo" && Number(p.saldoPendiente) > 0);
 
@@ -2263,9 +2698,11 @@
           .filter(p => p.tipo === "Préstamo Semanal")
           .reduce((acc, p) => acc + Number(p.saldoPendiente), 0);
 
-        const descPrestamoFijo = prestamosActivos
+        const saldoDeudorFijo = prestamosActivos
           .filter(p => p.tipo === "Préstamo Fijo")
-          .reduce((acc, p) => acc + Math.min(Number(p.saldoPendiente), Number(p.descuentoSemanal)), 0);
+          .reduce((acc, p) => acc + Number(p.saldoPendiente), 0);
+
+        const descPrestamoFijo = 0; // Captura manual por dirección/RH
 
         const baseSem = Number(emp.sueldoSemanal || 0);
         const diario = Number((baseSem / 7).toFixed(2));
@@ -2286,9 +2723,13 @@
           primaVac,
           descIncid,
           infonavit,
-          esQuintaSemana,
           descPrestamoSemanal: Number(descPrestamoSemanal.toFixed(2)),
-          descPrestamoFijo: Number(descPrestamoFijo.toFixed(2)),
+          saldoDeudorFijo: Number(saldoDeudorFijo.toFixed(2)),
+          descPrestamoFijo,
+          diasVacSemana,
+          diasVacTomadosAnio: balVac.diasTomados,
+          diasVacDisponibles: balVac.disponible,
+          rangoPeriodo: infoFiscal.rangoTexto,
           neto: Number(neto.toFixed(2))
         };
       });
@@ -2309,7 +2750,10 @@
           <td><input type="number" step="0.01" class="editable-cell" value="${row.descIncid}" onchange="editarCeldaNomina(${idx}, 'descIncid', this.value)"></td>
           <td><input type="number" step="0.01" class="editable-cell" value="${row.infonavit}" onchange="editarCeldaNomina(${idx}, 'infonavit', this.value)"></td>
           <td><input type="number" step="0.01" class="editable-cell" value="${row.descPrestamoSemanal}" onchange="editarCeldaNomina(${idx}, 'descPrestamoSemanal', this.value)"></td>
-          <td><input type="number" step="0.01" class="editable-cell" value="${row.descPrestamoFijo}" onchange="editarCeldaNomina(${idx}, 'descPrestamoFijo', this.value)"></td>
+          <td>
+            <input type="number" step="0.01" class="editable-cell" value="${row.descPrestamoFijo}" max="${row.saldoDeudorFijo}" onchange="editarCeldaNomina(${idx}, 'descPrestamoFijo', this.value)">
+            <br><small style="color:var(--warning);">Deuda: $${row.saldoDeudorFijo.toFixed(2)}</small>
+          </td>
           <td style="color:var(--success); font-weight:700;">$${row.neto.toFixed(2)}</td>
         </tr>
       `).join("");
@@ -2317,7 +2761,12 @@
 
     function editarCeldaNomina(idx, campo, valor) {
       const r = STATE.preNominaActual[idx];
-      r[campo] = parseFloat(valor) || 0;
+      let valNum = parseFloat(valor) || 0;
+      if (campo === "descPrestamoFijo" && valNum > r.saldoDeudorFijo) {
+        alert(`El abono manual ($${valNum.toFixed(2)}) no puede superar el saldo deudor del empleado ($${r.saldoDeudorFijo.toFixed(2)}).`);
+        valNum = r.saldoDeudorFijo;
+      }
+      r[campo] = valNum;
       r.neto = Number((r.baseSem + r.bonoSem + r.horasExtras + r.primaVac - r.descIncid - r.infonavit - r.descPrestamoSemanal - r.descPrestamoFijo).toFixed(2));
       renderTablaPreNomina();
     }
@@ -2329,27 +2778,51 @@
       }
       const anio = Number(document.getElementById("nomAnio").value);
       const semana = Number(document.getElementById("nomSemana").value);
-      const nomKey = `nom_${anio}_S${semana}`;
+      const fechaViernes = document.getElementById("nomFechaViernes").value;
+      const infoFiscal = obtenerSemanaFiscalSabadoAViernes(fechaViernes);
+      const nomKey = `nom_${anio}_SF${semana}`;
 
       const totalPercepciones = STATE.preNominaActual.reduce((a, r) => a + r.baseSem + r.bonoSem + r.horasExtras + r.primaVac, 0);
       const totalDeducciones = STATE.preNominaActual.reduce((a, r) => a + r.descIncid + r.infonavit + r.descPrestamoSemanal + r.descPrestamoFijo, 0);
       const totalNeto = STATE.preNominaActual.reduce((a, r) => a + r.neto, 0);
 
-      for (const [pk, p] of Object.entries(STATE.prestamos)) {
-        if (p.estatus === "Activo" && Number(p.saldoPendiente) > 0) {
-          const abono = p.tipo === "Préstamo Semanal"
-            ? Number(p.saldoPendiente)
-            : Math.min(Number(p.saldoPendiente), Number(p.descuentoSemanal));
-          const nuevoSaldo = Number((Number(p.saldoPendiente) - abono).toFixed(2));
-          p.saldoPendiente = nuevoSaldo;
-          if (nuevoSaldo <= 0) p.estatus = "Liquidado";
-          await fbPut(`prestamos/${pk}`, p);
+      // Descontar 100% de préstamos semanales y descontar el abono manual aplicado en préstamos fijos
+      for (const row of STATE.preNominaActual) {
+        // 1. Préstamos Semanales Activos -> Liquidar
+        for (const [pk, p] of Object.entries(STATE.prestamos)) {
+          if (p.empKey === row.empKey && p.tipo === "Préstamo Semanal" && p.estatus === "Activo" && Number(p.saldoPendiente) > 0) {
+            p.saldoPendiente = 0;
+            p.estatus = "Liquidado";
+            await fbPut(`prestamos/${pk}`, p);
+          }
         }
+
+        // 2. Préstamos Fijos Activos -> Aplicar abono manual distribuido en orden de antigüedad
+        let abonoManualRestante = Number(row.descPrestamoFijo || 0);
+        if (abonoManualRestante > 0) {
+          const fijosEmp = Object.entries(STATE.prestamos)
+            .filter(([pk, p]) => p.empKey === row.empKey && p.tipo === "Préstamo Fijo" && p.estatus === "Activo" && Number(p.saldoPendiente) > 0);
+          for (const [pk, p] of fijosEmp) {
+            if (abonoManualRestante <= 0) break;
+            const aplicar = Math.min(Number(p.saldoPendiente), abonoManualRestante);
+            p.saldoPendiente = Number((Number(p.saldoPendiente) - aplicar).toFixed(2));
+            abonoManualRestante = Number((abonoManualRestante - aplicar).toFixed(2));
+            if (p.saldoPendiente <= 0) p.estatus = "Liquidado";
+            await fbPut(`prestamos/${pk}`, p);
+          }
+        }
+
+        // Actualizar saldo deudor remanente en el registro histórico de la nómina para el recibo
+        const saldoPostCierre = Object.values(STATE.prestamos)
+          .filter(p => p.empKey === row.empKey && p.tipo === "Préstamo Fijo" && p.estatus === "Activo")
+          .reduce((a, p) => a + Number(p.saldoPendiente), 0);
+        row.saldoDeudorFijoPost = Number(saldoPostCierre.toFixed(2));
       }
 
       await fbPut(`nominas_historicas/${nomKey}`, {
         anio,
         semana,
+        rangoPeriodo: infoFiscal.rangoTexto,
         fechaCierre: new Date().toLocaleDateString("es-MX"),
         totalPercepciones: Number(totalPercepciones.toFixed(2)),
         totalDeducciones: Number(totalDeducciones.toFixed(2)),
@@ -2358,7 +2831,7 @@
       });
 
       await cargarTodoDesdeFirebase();
-      alert(`Nómina Semana ${semana} (${anio}) cerrada y guardada en MIRZARD.`);
+      alert(`Nómina Semana Fiscal ${semana} (${infoFiscal.rangoTexto}) cerrada y guardada.`);
     }
 
     function renderHistorialNominas() {
@@ -2368,8 +2841,8 @@
 
       tbody.innerHTML = entries.map(([k, n]) => `
         <tr>
-          <td><strong>${n.anio} - Semana ${n.semana}</strong></td>
-          <td>${n.fechaCierre}</td>
+          <td><strong>${n.anio} - Sem. Fiscal ${n.semana}</strong></td>
+          <td>${n.rangoPeriodo || n.fechaCierre}</td>
           <td>${(n.detalle || []).length} empleados</td>
           <td>$${Number(n.totalPercepciones).toLocaleString("es-MX", {minimumFractionDigits:2})}</td>
           <td>$${Number(n.totalDeducciones).toLocaleString("es-MX", {minimumFractionDigits:2})}</td>
@@ -2378,11 +2851,11 @@
       `).join("");
 
       selectRecibo.innerHTML = `<option value="">-- Selecciona Nómina Cerrada --</option>` +
-        entries.map(([k, n]) => `<option value="${k}">Año ${n.anio} - Semana ${n.semana} (${n.fechaCierre})</option>`).join("");
+        entries.map(([k, n]) => `<option value="${k}">Año ${n.anio} - Sem. Fiscal ${n.semana} (${n.rangoPeriodo || n.fechaCierre})</option>`).join("");
     }
 
     // =========================================================================
-    // MÓDULO 7: RECIBOS SEMANAL Y MENSUAL (CON DESGLOSE SEPARADO DE PRÉSTAMOS)
+    // MÓDULO 7: RECIBOS SEMANAL Y MENSUAL (SIN NOMBRE EMPRESA + SEMANA FISCAL + VACACIONES)
     // =========================================================================
     function cambiarSubtabRecibos(sub, btn) {
       document.getElementById("subtab-rec-semanal").style.display = sub === "semanal" ? "block" : "none";
@@ -2413,17 +2886,22 @@
       const d = nom.detalle[idx];
       const descSem = Number(d.descPrestamoSemanal ?? d.descPrestamo ?? 0);
       const descFijo = Number(d.descPrestamoFijo ?? 0);
+      const saldoFijoRestante = d.saldoDeudorFijoPost !== undefined ? Number(d.saldoDeudorFijoPost) : Number(d.saldoDeudorFijo || 0);
       const totPerc = d.baseSem + d.bonoSem + (d.horasExtras || 0) + d.primaVac;
       const totDed = d.descIncid + d.infonavit + descSem + descFijo;
+
+      // Recalcular balance vacacional actual si no venía guardado en nóminas viejas
+      const empActual = STATE.empleados[d.empKey];
+      const balVac = empActual ? calcularBalanceVacacionesEmpleado(d.empKey, empActual) : { diasTomados: d.diasVacTomadosAnio || 0, disponible: d.diasVacDisponibles || 0 };
 
       container.innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.35rem;">MIRZARD</h2>
-            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">COMPROBANTE DE PAGO DE NÓMINA SEMANAL</p>
+            <h2 style="margin:0; font-size:1.15rem;">COMPROBANTE DE PAGO DE NÓMINA SEMANAL</h2>
+            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">Periodo: ${nom.rangoPeriodo || "Sábado a Viernes"}</p>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
-            <strong>Periodo:</strong> Semana ${nom.semana} / ${nom.anio}<br>
+            <strong>Semana Fiscal:</strong> ${nom.semana} / ${nom.anio}<br>
             <strong>Fecha Emisión:</strong> ${nom.fechaCierre}
           </div>
         </div>
@@ -2441,6 +2919,12 @@
           </div>
         </div>
 
+        <div class="recibo-vac-box">
+          <span><strong>Vacaciones Tomadas en Semana:</strong> ${d.diasVacSemana || 0} día(s)</span>
+          <span><strong>Días Tomados en el Año:</strong> ${balVac.diasTomados} día(s)</span>
+          <span><strong>Saldo Vacaciones Restante:</strong> ${balVac.disponible} día(s)</span>
+        </div>
+
         <table class="recibo-table">
           <thead>
             <tr>
@@ -2454,7 +2938,7 @@
             <tr>
               <td>Sueldo Base Semanal (7 días)</td>
               <td style="text-align:right;">$${d.baseSem.toFixed(2)}</td>
-              <td>Descuento INFONAVIT ${d.esQuintaSemana ? "(5ta Sem Exenta)" : ""}</td>
+              <td>Descuento INFONAVIT</td>
               <td style="text-align:right;">$${d.infonavit.toFixed(2)}</td>
             </tr>
             <tr>
@@ -2466,7 +2950,7 @@
             <tr>
               <td>Tiempo Extra (46 hrs base • Dobles/Triples)</td>
               <td style="text-align:right;">$${(d.horasExtras || 0).toFixed(2)}</td>
-              <td>Descuento Préstamo Fijo (Plazos)</td>
+              <td>Abono Préstamo Fijo (Deuda rest: $${saldoFijoRestante.toFixed(2)})</td>
               <td style="text-align:right;">$${descFijo.toFixed(2)}</td>
             </tr>
             <tr>
@@ -2488,13 +2972,9 @@
           NETO RECIBIDO: $${d.neto.toFixed(2)} MXN
         </div>
 
-        <p style="font-size:0.74rem; color:#475569; margin-top:12px;">
-          Recibí de conformidad de <strong>MIRZARD</strong> la cantidad neta señalada por concepto de salarios y prestaciones devengadas en el periodo indicado.
-        </p>
-
         <div class="recibo-footer">
           <div class="firma-line">Firma de Conformidad del Trabajador</div>
-          <div class="firma-line">Autorización MIRZARD</div>
+          <div class="firma-line">Firma de Autorización</div>
         </div>
       `;
     }
@@ -2529,8 +3009,7 @@
       document.getElementById("reciboMensualPaper").innerHTML = `
         <div class="recibo-header">
           <div>
-            <h2 style="margin:0; font-size:1.35rem;">MIRZARD</h2>
-            <p style="font-size:0.8rem; color:#475569; margin-top:3px;">RECIBO MENSUAL DE BONO DE DESEMPEÑO (NO GRAVADO)</p>
+            <h2 style="margin:0; font-size:1.15rem;">RECIBO MENSUAL DE BONO DE DESEMPEÑO (NO GRAVADO)</h2>
           </div>
           <div style="text-align:right; font-size:0.82rem;">
             <strong>Periodo Mensual:</strong> ${corte.periodo}<br>
@@ -2570,13 +3049,9 @@
           TOTAL NETO ENTREGADO: $${Number(d.montoBonoMensual).toFixed(2)} MXN
         </div>
 
-        <p style="font-size:0.75rem; color:#475569; margin-top:12px;">
-          Recibí de <strong>MIRZARD</strong> el importe íntegro correspondiente al bono mensual del periodo <strong>${corte.periodo}</strong>.
-        </p>
-
         <div class="recibo-footer">
           <div class="firma-line">Firma del Empleado</div>
-          <div class="firma-line">Autorización Dirección MIRZARD</div>
+          <div class="firma-line">Firma de Autorización</div>
         </div>
       `;
     }
@@ -2612,7 +3087,7 @@
       document.getElementById("calcDiario").value = `$${diario.toFixed(2)}`;
       document.getElementById("calcHoraNormal").value = `$${horaNormal.toFixed(2)}`;
       document.getElementById("calcHoraExtra").value = `$${(horaNormal * 2).toFixed(2)} Doble / $${(horaNormal * 3).toFixed(2)} Triple`;
-      document.getElementById("calcInfonavitSem").value = `$${(infBim / 8).toFixed(2)} (8 sem) | $${(infBim / 9).toFixed(2)} (9 sem)`;
+      document.getElementById("calcInfonavitSem").value = `$${((infBim / 59) * 7).toFixed(2)} (59d) | $${((infBim / 61) * 7).toFixed(2)} (61d) | $${((infBim / 62) * 7).toFixed(2)} (62d)`;
       document.getElementById("calcPrimaVac").value = `$${primaVac.toFixed(2)} (${diasVac} días)`;
     }
 
@@ -2689,7 +3164,7 @@
         <tr>
           <td>${u.nombre}</td>
           <td>${u.correo}</td>
-          <td><span class="badge badge-warn">${u.rol}</span></td>
+          <td><span class="badge badge-warn">${u.rol === "Operativo" ? "Auxiliar" : (u.rol === "GerenteOperativo" ? "Gerente" : u.rol)}</span></td>
           <td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro('usuarios_sistema','${k}')">Eliminar</button></td>
         </tr>
       `).join("");
@@ -2711,7 +3186,6 @@
       document.getElementById("kpiActivos").innerText = activos.length;
       document.getElementById("kpiNominaBase").innerText = `$${nomBase.toLocaleString("es-MX", {minimumFractionDigits:2})}`;
       document.getElementById("kpiPrestamos").innerText = `$${saldoPrest.toLocaleString("es-MX", {minimumFractionDigits:2})}`;
-      document.getElementById("kpiIncidencias").innerText = Object.keys(STATE.incidencias).length;
     }
   </script>
 </body>
